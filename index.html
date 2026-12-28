@@ -3,24 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Real paths (/wydarzenia, /krainy, ...). Runs before the body is parsed so the
+   right subpage is shown without a flash and relative asset paths resolve
+   against the trimmed URL. Old hash addresses (#/wydarzenia) are rewritten. */
+(function(){
+  var PATHS = {home:"/", wydarzenia:"/wydarzenia", krainy:"/krainy",
+    bohaterowie:"/bohaterowie", roadmapa:"/roadmapa", wsparcie:"/wsparcie"};
+  var LEGACY = {"":"home", "/":"home", "/wydarzenia":"wydarzenia", "/krainy":"krainy",
+    "/bohaterowie":"bohaterowie", "/roadmapa":"roadmapa", "/wsparcie":"wsparcie",
+    "start":"home", "gra":"home", "teraz":"wydarzenia", "wydarzenia":"wydarzenia",
+    "krainy":"krainy", "bohaterowie":"bohaterowie", "roadmapa":"roadmapa",
+    "nowosci":"roadmapa", "wsparcie":"wsparcie"};
+  /* Asset base: empty on lumivern.pl (relative paths already resolve to
+     /assets/...), the hosting subpath elsewhere so images keep loading
+     after pushState moves the URL to /wydarzenia etc. */
+  var orig = location.pathname;
+  window.__lumivernAssetBase =
+    (orig === "/" || /^\/(wydarzenia|krainy|bohaterowie|roadmapa|wsparcie)\/?$/.test(orig))
+      ? "" : orig.replace(/[^/]*$/, "");
+  var page = null;
+  if (location.hash) {
+    var key = location.hash.replace(/^#/, "");
+    if (Object.prototype.hasOwnProperty.call(LEGACY, key)) {
+      page = LEGACY[key];
+      try { history.replaceState({page: page}, "", PATHS[page]); } catch (e) {}
+    }
+  }
+  if (!page) {
+    var trimmed = location.pathname.replace(/\/+$/, "");
+    var seg = trimmed.split("/").pop();
+    page = PATHS.hasOwnProperty(seg) && seg !== "home" ? seg : "home";
+    if (page !== "home" && trimmed !== location.pathname) {
+      try { history.replaceState({page: page}, "", "/" + page); } catch (e) {}
+    }
+  }
+  document.documentElement.setAttribute("data-route", page);
+})();
+</script>
 <meta name="color-scheme" content="dark">
 <title>Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7</title>
 <meta id="meta-desc" name="description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Tryb7">
 <meta name="theme-color" content="#150a2e">
-<link rel="canonical" href="https://lumivern.pl/">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preload" as="image" href="assets/img-01.webp" media="(min-width: 881px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img-02.webp" media="(max-width: 880px)" fetchpriority="high">
+<link id="canonical" rel="canonical" href="https://lumivern.pl/">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preload" as="image" href="/assets/img-01.webp" media="(min-width: 881px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img-02.webp" media="(max-width: 880px)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumivern: Magiczne Krainy">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
 <meta id="og-title" property="og:title" content="Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7">
 <meta id="og-desc" property="og:description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
-<meta property="og:url" content="https://lumivern.pl/">
+<meta id="og-url" property="og:url" content="https://lumivern.pl/">
 <meta property="og:image" content="https://lumivern.pl/assets/og-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -427,6 +465,17 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 .menu-btn .bars span{display:block;width:18px;height:2px;background:var(--mint);border-radius:2px}
 .nav-links a[aria-current="page"]{color:var(--mint)}
 .page[hidden]{display:none}
+/* route picked in <head> before first paint (direct entry on a subpage) */
+html[data-route="wydarzenia"] .page:not([data-page="wydarzenia"]),
+html[data-route="krainy"] .page:not([data-page="krainy"]),
+html[data-route="bohaterowie"] .page:not([data-page="bohaterowie"]),
+html[data-route="roadmapa"] .page:not([data-page="roadmapa"]),
+html[data-route="wsparcie"] .page:not([data-page="wsparcie"]){display:none}
+html[data-route="wydarzenia"] .page[data-page="wydarzenia"],
+html[data-route="krainy"] .page[data-page="krainy"],
+html[data-route="bohaterowie"] .page[data-page="bohaterowie"],
+html[data-route="roadmapa"] .page[data-page="roadmapa"],
+html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
 .subpage{padding-top:64px}
 .subpage>section:first-child{padding-top:64px}
 .page-head{padding:72px 0 8px;text-align:center}
@@ -483,17 +532,17 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="#/"><span class="b-name">Lumivern</span><span class="b-studio">TRYB7</span></a>
+    <a class="brand" href="/"><span class="b-name">Lumivern</span><span class="b-studio">TRYB7</span></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
       <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">Menu</span>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="#/" data-route="home">Strona główna</a>
-      <a href="#/wydarzenia" data-route="wydarzenia">Wydarzenia</a>
-      <a href="#/krainy" data-route="krainy">Krainy</a>
-      <a href="#/bohaterowie" data-route="bohaterowie">Bohaterowie</a>
-      <a href="#/roadmapa" data-route="roadmapa">Roadmapa</a>
-      <a href="#/wsparcie" data-route="wsparcie">Wsparcie</a>
+      <a href="/" data-route="home">Strona główna</a>
+      <a href="/wydarzenia" data-route="wydarzenia">Wydarzenia</a>
+      <a href="/krainy" data-route="krainy">Krainy</a>
+      <a href="/bohaterowie" data-route="bohaterowie">Bohaterowie</a>
+      <a href="/roadmapa" data-route="roadmapa">Roadmapa</a>
+      <a href="/wsparcie" data-route="wsparcie">Wsparcie</a>
       <a class="nav-cta" href="https://play.google.com/store/apps/details?id=lumivern.com" target="_blank" rel="noopener">Pobierz grę</a>
     </div>
     <div class="lang-switch" id="lang-switch" role="group" aria-label="Język strony">
@@ -508,8 +557,8 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 <header class="hero">
   <div class="hero-media">
     <picture>
-      <source media="(max-width:880px)" srcset="assets/img-02.webp">
-      <img class="hero-art" src="assets/img-01.webp" width="1920" height="913" fetchpriority="high"
+      <source media="(max-width:880px)" srcset="/assets/img-02.webp">
+      <img class="hero-art" src="/assets/img-01.webp" width="1920" height="913" fetchpriority="high"
            alt="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
     </picture>
   </div>
@@ -543,7 +592,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     <div class="live-grid">
 
       <article class="live-card">
-        <img class="live-img jan" src="assets/img-03.webp" alt="Lumi przed lodową bramą pod zorzą polarną">
+        <img class="live-img jan" src="/assets/img-03.webp" alt="Lumi przed lodową bramą pod zorzą polarną">
         <div class="live-body">
           <span class="live-tag">Wydarzenie sezonowe</span>
           <h3>Królestwo Lodu</h3>
@@ -567,7 +616,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
       </article>
 
       <article class="live-card">
-        <img class="live-img sun" src="assets/img-04.webp" alt="Kryształowa grota z wodospadem" loading="lazy">
+        <img class="live-img sun" src="/assets/img-04.webp" alt="Kryształowa grota z wodospadem" loading="lazy">
         <div class="live-body">
           <span class="live-tag gold">Co tydzień</span>
           <h3>Niedzielne Wyzwanie</h3>
@@ -599,7 +648,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     </div>
 
     <div class="feature">
-      <div class="art tall"><img src="assets/img-04.webp" alt="Kryształowa grota z wodospadem i fioletowymi oraz turkusowymi kryształami" loading="lazy"></div>
+      <div class="art tall"><img src="/assets/img-04.webp" alt="Kryształowa grota z wodospadem i fioletowymi oraz turkusowymi kryształami" loading="lazy"></div>
       <div>
         <h3>Łącz kryształy i wykonuj cele</h3>
         <p>Układaj co najmniej trzy jednakowe klocki. Na planszach czekają lód, skrzynie,
@@ -609,7 +658,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     </div>
 
     <div class="feature flip">
-      <div class="art"><img src="assets/img-05.webp" alt="Różowy pałac nad jeziorem o zachodzie słońca, połączony złotym mostem" loading="lazy"></div>
+      <div class="art"><img src="/assets/img-05.webp" alt="Różowy pałac nad jeziorem o zachodzie słońca, połączony złotym mostem" loading="lazy"></div>
       <div>
         <h3>Odbudowuj krainy za gwiazdki</h3>
         <p>Za ukończone poziomy zdobywasz gwiazdki. Wydajesz je na odbudowę —
@@ -619,19 +668,19 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     </div>
 
     <div class="feature">
-      <div class="art tall"><img src="assets/img-06.webp" alt="Lumi przed otwartą, świetlistą bramą" loading="lazy"></div>
+      <div class="art tall"><img src="/assets/img-06.webp" alt="Lumi przed otwartą, świetlistą bramą" loading="lazy"></div>
       <div>
         <h3>Poznawaj bohaterów</h3>
         <p>Lumi nie podróżuje sama. W każdej krainie czeka nowy bohater
           i kolejny rozdział historii, a ich losy zbiera Księga bohaterów.
-          <a href="#/bohaterowie" style="color:var(--mint);font-weight:800">Poznaj ich na podstronie Bohaterowie</a>.</p>
+          <a href="/bohaterowie" style="color:var(--mint);font-weight:800">Poznaj ich na podstronie Bohaterowie</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="final">
-  <img class="final-art" src="assets/img-07.webp" width="1920" height="913" loading="lazy"
+  <img class="final-art" src="/assets/img-07.webp" width="1920" height="913" loading="lazy"
        alt="Lumi przy otwartej bramie z różanymi łukami i kryształowymi sercami">
   <div class="wrap final-in">
     <h2>Brama do Lumivern stoi otworem</h2>
@@ -658,7 +707,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     <div class="live-grid">
 
       <article class="live-card">
-        <img class="live-img jan" src="assets/img-03.webp" alt="Lumi przed lodową bramą pod zorzą polarną">
+        <img class="live-img jan" src="/assets/img-03.webp" alt="Lumi przed lodową bramą pod zorzą polarną">
         <div class="live-body">
           <span class="live-tag">Wydarzenie sezonowe</span>
           <h3>Królestwo Lodu</h3>
@@ -682,7 +731,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
       </article>
 
       <article class="live-card">
-        <img class="live-img sun" src="assets/img-04.webp" alt="Kryształowa grota z wodospadem" loading="lazy">
+        <img class="live-img sun" src="/assets/img-04.webp" alt="Kryształowa grota z wodospadem" loading="lazy">
         <div class="live-body">
           <span class="live-tag gold">Co tydzień</span>
           <h3>Niedzielne Wyzwanie</h3>
@@ -713,7 +762,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     </div>
     <div class="events">
       <article class="event">
-        <img class="ev-jan" src="assets/img-03.webp" alt="Lumi przed lodową bramą pod zorzą polarną" loading="lazy">
+        <img class="ev-jan" src="/assets/img-03.webp" alt="Lumi przed lodową bramą pod zorzą polarną" loading="lazy">
         <div class="event-body">
           <div class="when">Styczeń</div>
           <h3>Królestwo Lodu</h3>
@@ -722,7 +771,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </article>
       <article class="event">
-        <img class="ev-feb" src="assets/img-08.webp" alt="Różowy pałac serc nad jeziorem o zachodzie słońca" loading="lazy">
+        <img class="ev-feb" src="/assets/img-08.webp" alt="Różowy pałac serc nad jeziorem o zachodzie słońca" loading="lazy">
         <div class="event-body">
           <div class="when">Luty</div>
           <h3>Święto Serc</h3>
@@ -835,7 +884,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </div>
       <figure class="lumi-card">
-        <img src="assets/img-09.webp" width="576" height="576" loading="lazy"
+        <img src="/assets/img-09.webp" width="576" height="576" loading="lazy"
              alt="Portret Lumi z gry Lumivern">
         <figcaption>
           <div class="h-name">Lumi</div>
@@ -852,7 +901,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     </div>
     <ul class="hero-grid">
       <li class="hero-card">
-        <img src="assets/img-10.webp" width="320" height="320" loading="lazy" alt="Portret Elary z gry Lumivern">
+        <img src="/assets/img-10.webp" width="320" height="320" loading="lazy" alt="Portret Elary z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Elara</div>
           <div class="h-role">Strażniczka lasu</div>
@@ -862,7 +911,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-11.webp" width="320" height="320" loading="lazy" alt="Portret Astera z gry Lumivern">
+        <img src="/assets/img-11.webp" width="320" height="320" loading="lazy" alt="Portret Astera z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Aster</div>
           <div class="h-role">Badacz kryształów</div>
@@ -872,7 +921,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-12.webp" width="320" height="320" loading="lazy" alt="Portret Asteriona z gry Lumivern">
+        <img src="/assets/img-12.webp" width="320" height="320" loading="lazy" alt="Portret Asteriona z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Asterion</div>
           <div class="h-role">Mistrz kryształów</div>
@@ -882,7 +931,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-13.webp" width="320" height="320" loading="lazy" alt="Portret Selene z gry Lumivern">
+        <img src="/assets/img-13.webp" width="320" height="320" loading="lazy" alt="Portret Selene z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Selene</div>
           <div class="h-role">Opiekunka archiwum</div>
@@ -892,7 +941,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-14.webp" width="320" height="320" loading="lazy" alt="Portret Noctarisa z gry Lumivern">
+        <img src="/assets/img-14.webp" width="320" height="320" loading="lazy" alt="Portret Noctarisa z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Noctaris</div>
           <div class="h-role">Wędrowiec cienia</div>
@@ -902,7 +951,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-15.webp" width="320" height="320" loading="lazy" alt="Portret Aeriona z gry Lumivern">
+        <img src="/assets/img-15.webp" width="320" height="320" loading="lazy" alt="Portret Aeriona z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Aerion</div>
           <div class="h-role">Przewodnik wiatrów</div>
@@ -912,7 +961,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-16.webp" width="320" height="320" loading="lazy" alt="Portret Aurelii z gry Lumivern">
+        <img src="/assets/img-16.webp" width="320" height="320" loading="lazy" alt="Portret Aurelii z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Aurelia</div>
           <div class="h-role">Strażniczka niebios</div>
@@ -922,7 +971,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-17.webp" width="320" height="320" loading="lazy" alt="Portret Solarii z gry Lumivern">
+        <img src="/assets/img-17.webp" width="320" height="320" loading="lazy" alt="Portret Solarii z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Solaria</div>
           <div class="h-role">Strażniczka światła</div>
@@ -939,7 +988,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
     </div>
     <ul class="hero-grid s2">
       <li class="hero-card">
-        <img src="assets/img-18.webp" width="512" height="512" loading="lazy" alt="Portret Strażnika Bursztynowej Bramy z gry Lumivern">
+        <img src="/assets/img-18.webp" width="512" height="512" loading="lazy" alt="Portret Strażnika Bursztynowej Bramy z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Strażnik Bursztynowej Bramy</div>
           <div class="h-role">Opiekun przejścia między światami</div>
@@ -949,7 +998,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-19.webp" width="512" height="512" loading="lazy" alt="Portret Ogrodniczki Zmierzchu z gry Lumivern">
+        <img src="/assets/img-19.webp" width="512" height="512" loading="lazy" alt="Portret Ogrodniczki Zmierzchu z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Ogrodniczka Zmierzchu</div>
           <div class="h-role">Opiekunka uśpionego ogrodu</div>
@@ -959,7 +1008,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-20.webp" width="512" height="512" loading="lazy" alt="Portret Władczyni Zorzy z gry Lumivern">
+        <img src="/assets/img-20.webp" width="512" height="512" loading="lazy" alt="Portret Władczyni Zorzy z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Władczyni Zorzy</div>
           <div class="h-role">Strażniczka wiatrów między światami</div>
@@ -969,7 +1018,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-21.webp" width="512" height="512" loading="lazy" alt="Portret Bibliotekarza Głębin z gry Lumivern">
+        <img src="/assets/img-21.webp" width="512" height="512" loading="lazy" alt="Portret Bibliotekarza Głębin z gry Lumivern">
         <div class="hero-body">
           <div class="h-name">Bibliotekarz Głębin</div>
           <div class="h-role">Ostatni archiwista dawnego Lumivern</div>
@@ -979,7 +1028,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </div>
       </li>
       <li class="hero-card">
-        <img src="assets/img-22.webp" width="512" height="512" loading="lazy" alt="Serce Lumivern w własnej postaci, grafika z gry">
+        <img src="/assets/img-22.webp" width="512" height="512" loading="lazy" alt="Serce Lumivern w własnej postaci, grafika z gry">
         <div class="hero-body">
           <div class="h-name">Serce Lumivern</div>
           <div class="h-role">Serce w własnej postaci</div>
@@ -1012,7 +1061,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
               i Krainę Chmur po Pałac Światła. Tu poznajesz Lumi, uczysz się łączyć
               kryształy i po raz pierwszy odbudowujesz krainę za gwiazdki.</p>
           </div>
-          <img src="assets/img-23.webp" alt="Mapa Szmaragdowego Lasu" loading="lazy">
+          <img src="/assets/img-23.webp" alt="Mapa Szmaragdowego Lasu" loading="lazy">
         </div>
       </div>
       <div class="step">
@@ -1024,7 +1073,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
               i Serce Lumivern. Nowe klocki, nowe boostery i plansze z portalami
               oraz murami dzielącymi planszę na części.</p>
           </div>
-          <img src="assets/img-24.webp" alt="Mapa Głębi Bursztynu" loading="lazy">
+          <img src="/assets/img-24.webp" alt="Mapa Głębi Bursztynu" loading="lazy">
         </div>
       </div>
       <div class="step">
@@ -1035,9 +1084,9 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
             <p>Obok kampanii Lumivern żyje rytmem pór roku: co miesiąc nowe wydarzenie
               z własnymi obszarami, zadaniami, nagrodami i tematycznymi boosterami —
               od Królestwa Lodu po Magiczne Święta. Zobacz
-              <a href="#/wydarzenia">kalendarz wydarzeń</a>.</p>
+              <a href="/wydarzenia">kalendarz wydarzeń</a>.</p>
           </div>
-          <img src="assets/img-08.webp" alt="Pałac Święta Serc nad jeziorem" loading="lazy">
+          <img src="/assets/img-08.webp" alt="Pałac Święta Serc nad jeziorem" loading="lazy">
         </div>
       </div>
       <div class="step future">
@@ -1049,7 +1098,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
               i rozdziały historii są już w przygotowaniu. Kampania nie ma zamkniętej
               liczby poziomów — rośnie razem z graczami.</p>
           </div>
-          <img src="assets/img-07.webp" alt="Lumi przy otwartej, świetlistej bramie" loading="lazy">
+          <img src="/assets/img-07.webp" alt="Lumi przy otwartej, świetlistej bramie" loading="lazy">
         </div>
       </div>
     </div>
@@ -1080,7 +1129,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
           <h3>Królestwo Lodu i Święto Serc</h3>
           <p>Styczniowe Królestwo Lodu i lutowe Święto Serc mają własne obszary, zadania,
             nagrody, kolekcje i boostery działające tylko w danym wydarzeniu.
-            Do startu Królestwa Lodu odlicza licznik na <a href="#/" style="color:var(--mint);font-weight:800">stronie głównej</a> i w zakładce <a href="#/wydarzenia" style="color:var(--mint);font-weight:800">Wydarzenia</a>.</p>
+            Do startu Królestwa Lodu odlicza licznik na <a href="/" style="color:var(--mint);font-weight:800">stronie głównej</a> i w zakładce <a href="/wydarzenia" style="color:var(--mint);font-weight:800">Wydarzenia</a>.</p>
         </div>
       </article>
       <article class="news-item">
@@ -1140,7 +1189,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
           <p class="faq-a">Wydarzenie sezonowe zmienia się co miesiąc — rok zaczyna Królestwo Lodu,
             a po nim przychodzi Święto Serc. Dodatkowo w każdą niedzielę czeka Niedzielne
             Wyzwanie. Dokładne odliczanie i kalendarz na cały rok znajdziesz
-            w zakładce <a href="#/wydarzenia">Wydarzenia</a>.</p>
+            w zakładce <a href="/wydarzenia">Wydarzenia</a>.</p>
         </details>
         <details>
           <summary>Utknąłem na poziomie. Co mogę zrobić?</summary>
@@ -1154,7 +1203,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
           <p class="faq-a">Mapa Lumivern wciąż rośnie: po pierwszym sezonie droga prowadzi
             Za Bursztynową Bramę, a kolejne krainy i rozdziały historii są już
             w przygotowaniu. Plan rozwoju znajdziesz w zakładce
-            <a href="#/roadmapa">Roadmapa</a>.</p>
+            <a href="/roadmapa">Roadmapa</a>.</p>
         </details>
         <details>
           <summary>Jak zgłosić błąd albo pomysł?</summary>
@@ -1165,7 +1214,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         </details>
       </div>
       <aside class="contact-card">
-        <img src="assets/img-04.webp" alt="Kryształowa grota z wodospadem" loading="lazy">
+        <img src="/assets/img-04.webp" alt="Kryształowa grota z wodospadem" loading="lazy">
         <div class="contact-body">
           <h3>Napisz do Tryb7</h3>
           <p>Lumivern tworzy studio Tryb7. W sprawie gry, błędów i pomysłów
@@ -1188,12 +1237,12 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
         <div class="f-sub">Baśniowa gra match-3 studia Tryb7 · PEGI 3 · Android</div>
       </div>
       <div class="foot-links">
-        <a href="#/">Strona główna</a>
-        <a href="#/wydarzenia">Wydarzenia</a>
-        <a href="#/krainy">Krainy</a>
-        <a href="#/bohaterowie">Bohaterowie</a>
-        <a href="#/roadmapa">Roadmapa</a>
-        <a href="#/wsparcie">Wsparcie</a>
+        <a href="/">Strona główna</a>
+        <a href="/wydarzenia">Wydarzenia</a>
+        <a href="/krainy">Krainy</a>
+        <a href="/bohaterowie">Bohaterowie</a>
+        <a href="/roadmapa">Roadmapa</a>
+        <a href="/wsparcie">Wsparcie</a>
         <a href="https://play.google.com/store/apps/details?id=lumivern.com" target="_blank" rel="noopener">Google Play</a>
         <a href="https://steptrail.github.io/-TRYB7-Privacy/privacy.html" target="_blank" rel="noopener">Polityka prywatności</a>
         <a href="mailto:tryb7studio@outlook.com">tryb7studio@outlook.com</a>
@@ -1208,7 +1257,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 
 <dialog id="land-modal" aria-labelledby="modal-title">
   <div class="modal-card">
-    <img id="modal-img" src="assets/img-01.webp" alt="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
+    <img id="modal-img" src="/assets/img-01.webp" alt="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
     <div class="modal-body">
       <div class="roman" id="modal-roman"></div>
       <h3 id="modal-title"></h3>
@@ -1219,6 +1268,18 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 </dialog>
 
 <script>
+/* ---------- asset base (see head script) ---------- */
+var ASSET_BASE = window.__lumivernAssetBase || "";
+if (ASSET_BASE) {
+  document.querySelectorAll('img[src^="assets/"], link[href^="assets/"]').forEach(function(el){
+    var attr = el.hasAttribute("src") ? "src" : "href";
+    el.setAttribute(attr, ASSET_BASE + el.getAttribute(attr));
+  });
+  document.querySelectorAll('source[srcset^="assets/"]').forEach(function(el){
+    el.setAttribute("srcset", ASSET_BASE + el.getAttribute("srcset"));
+  });
+}
+
 /* ---------- language PL / EN ---------- */
 var LANG = window.__lumivernLang === "en" ? "en" : "pl";
 function t(pl, en){ return LANG === "en" ? en : pl; }
@@ -1482,27 +1543,27 @@ function applyStatic(){
 
 var LANDS = {
   s1: [
-    {roman:"KRAINA I", name:"Szmaragdowy Las", img:"assets/img-23.webp",
+    {roman:"KRAINA I", name:"Szmaragdowy Las", img:"/assets/img-23.webp",
      desc:"Tu zaczyna się podróż Lumi: zielone ścieżki, wodospady i zamek, który czeka na odbudowę."},
-    {roman:"KRAINA II", name:"Kryształowa Dolina", img:"assets/img-25.webp",
+    {roman:"KRAINA II", name:"Kryształowa Dolina", img:"/assets/img-25.webp",
      desc:"Dolina fioletowych kryształów, w której magia Lumivern świeci najjaśniej."},
-    {roman:"KRAINA III", name:"Księżycowe Ruiny", img:"assets/img-26.webp",
+    {roman:"KRAINA III", name:"Księżycowe Ruiny", img:"/assets/img-26.webp",
      desc:"Stare kamienne łuki i ścieżki skąpane w księżycowym świetle."},
-    {roman:"KRAINA IV", name:"Kraina Chmur", img:"assets/img-27.webp",
+    {roman:"KRAINA IV", name:"Kraina Chmur", img:"/assets/img-27.webp",
      desc:"Ogrodowe wyspy unoszące się nad chmurami, pełne kwiatów i ciszy."},
-    {roman:"KRAINA V", name:"Pałac Światła", img:"assets/img-28.webp",
+    {roman:"KRAINA V", name:"Pałac Światła", img:"/assets/img-28.webp",
      desc:"Złote fontanny i pałacowe ogrody — finał pierwszego sezonu."}
   ],
   s2: [
-    {roman:"KRAINA VI", name:"Głębia Bursztynu", img:"assets/img-24.webp",
+    {roman:"KRAINA VI", name:"Głębia Bursztynu", img:"/assets/img-24.webp",
      desc:"Za Bursztynową Bramą świat zmienia barwy: żywica, złoto i nowe przeszkody na planszach."},
-    {roman:"KRAINA VII", name:"Ogrody Zmierzchu", img:"assets/img-29.webp",
+    {roman:"KRAINA VII", name:"Ogrody Zmierzchu", img:"/assets/img-29.webp",
      desc:"Wieczorne ogrody, altany i kwiaty, które otwierają się tylko o zmierzchu."},
-    {roman:"KRAINA VIII", name:"Lodowe Szczyty Zorzy", img:"assets/img-30.webp",
+    {roman:"KRAINA VIII", name:"Lodowe Szczyty Zorzy", img:"/assets/img-30.webp",
      desc:"Śnieżne ścieżki pod tańczącą zorzą polarną."},
-    {roman:"KRAINA IX", name:"Zatopiona Biblioteka", img:"assets/img-31.webp",
+    {roman:"KRAINA IX", name:"Zatopiona Biblioteka", img:"/assets/img-31.webp",
      desc:"Księgi i regały pod turkusową wodą — wiedza dawnych strażników Lumivern."},
-    {roman:"KRAINA X", name:"Serce Lumivern", img:"assets/img-32.webp",
+    {roman:"KRAINA X", name:"Serce Lumivern", img:"/assets/img-32.webp",
      desc:"Miejsce, w którym bije serce całego świata — a droga Lumi toczy się dalej."}
   ]
 };
@@ -1511,31 +1572,31 @@ var LANDS_EN = {
     {
       "roman": "REALM I",
       "name": "Emerald Forest",
-      "img": "assets/img-23.webp",
+      "img": "/assets/img-23.webp",
       "desc": "This is where Lumi's journey begins: green paths, waterfalls and a castle waiting to be rebuilt."
     },
     {
       "roman": "REALM II",
       "name": "Crystal Valley",
-      "img": "assets/img-25.webp",
+      "img": "/assets/img-25.webp",
       "desc": "A valley of purple crystals, where the magic of Lumivern shines brightest."
     },
     {
       "roman": "REALM III",
       "name": "Moonlit Ruins",
-      "img": "assets/img-26.webp",
+      "img": "/assets/img-26.webp",
       "desc": "Old stone arches and paths bathed in moonlight."
     },
     {
       "roman": "REALM IV",
       "name": "Cloud Realm",
-      "img": "assets/img-27.webp",
+      "img": "/assets/img-27.webp",
       "desc": "Garden islands floating above the clouds, full of flowers and quiet."
     },
     {
       "roman": "REALM V",
       "name": "Palace of Light",
-      "img": "assets/img-28.webp",
+      "img": "/assets/img-28.webp",
       "desc": "Golden fountains and palace gardens — the finale of the first season."
     }
   ],
@@ -1543,31 +1604,31 @@ var LANDS_EN = {
     {
       "roman": "REALM VI",
       "name": "Amber Depths",
-      "img": "assets/img-24.webp",
+      "img": "/assets/img-24.webp",
       "desc": "Beyond the Amber Gate the world changes color: resin, gold and new obstacles on the boards."
     },
     {
       "roman": "REALM VII",
       "name": "Twilight Gardens",
-      "img": "assets/img-29.webp",
+      "img": "/assets/img-29.webp",
       "desc": "Evening gardens, gazebos and flowers that open only at dusk."
     },
     {
       "roman": "REALM VIII",
       "name": "Aurora Ice Peaks",
-      "img": "assets/img-30.webp",
+      "img": "/assets/img-30.webp",
       "desc": "Snowy paths beneath the dancing northern lights."
     },
     {
       "roman": "REALM IX",
       "name": "Sunken Library",
-      "img": "assets/img-31.webp",
+      "img": "/assets/img-31.webp",
       "desc": "Books and shelves beneath turquoise water — the knowledge of Lumivern's former guardians."
     },
     {
       "roman": "REALM X",
       "name": "Heart of Lumivern",
-      "img": "assets/img-32.webp",
+      "img": "/assets/img-32.webp",
       "desc": "The place where the heart of the whole world beats — and Lumi's road goes on."
     }
   ]
@@ -1576,7 +1637,7 @@ function landsFor(key){ return LANG === "en" ? LANDS_EN[key] : LANDS[key]; }
 
 var modal = document.getElementById("land-modal");
 function openLand(land){
-  document.getElementById("modal-img").src = land.img;
+  document.getElementById("modal-img").src = ASSET_BASE + land.img;
   document.getElementById("modal-img").alt = t("Mapa krainy: ", "Map of the realm: ") + land.name;
   document.getElementById("modal-roman").textContent = land.roman;
   document.getElementById("modal-title").textContent = land.name;
@@ -1597,7 +1658,7 @@ function renderGrid(id, lands){
     var thumb = document.createElement("span");
     thumb.className = "thumb";
     var img = document.createElement("img");
-    img.src = land.img;
+    img.src = ASSET_BASE + land.img;
     img.alt = t("Mapa krainy ", "Map of the realm ") + land.name +
       t(" z gry match-3 Lumivern: Magiczne Krainy", " from the match-3 game Lumivern: Magic Realms");
     img.loading = "lazy";
@@ -1746,16 +1807,28 @@ function renderCalendarBadge(){
 }
 renderCalendarBadge();
 
-/* ---------- subpage routing (hash) ---------- */
-var ROUTES = {
+/* ---------- subpage routing (real paths, History API) ---------- */
+var PAGE_PATHS = {
+  home: "/", wydarzenia: "/wydarzenia", krainy: "/krainy",
+  bohaterowie: "/bohaterowie", roadmapa: "/roadmapa", wsparcie: "/wsparcie"
+};
+var PATH_PAGES = {
+  "/": "home", "/wydarzenia": "wydarzenia", "/krainy": "krainy",
+  "/bohaterowie": "bohaterowie", "/roadmapa": "roadmapa", "/wsparcie": "wsparcie"
+};
+/* old hash addresses (#/wydarzenia) and one-page anchors, redirected to paths */
+var LEGACY_HASH = {
   "": "home", "/": "home",
   "/wydarzenia": "wydarzenia", "/krainy": "krainy",
   "/bohaterowie": "bohaterowie", "/roadmapa": "roadmapa", "/wsparcie": "wsparcie",
-  /* old one-page anchors */
   "start": "home", "gra": "home", "teraz": "wydarzenia", "wydarzenia": "wydarzenia",
   "krainy": "krainy", "bohaterowie": "bohaterowie", "roadmapa": "roadmapa",
   "nowosci": "roadmapa", "wsparcie": "wsparcie"
 };
+function pageFromPath(pathname){
+  var seg = pathname.replace(/\/+$/, "").split("/").pop();
+  return seg && seg !== "home" && PAGE_PATHS.hasOwnProperty(seg) ? seg : "home";
+}
 var TITLES = {
   pl: {
     home: "Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7",
@@ -1774,6 +1847,35 @@ var TITLES = {
     wsparcie: "Support — Lumivern: Magic Realms match-3 game"
   }
 };
+var DESCS = {
+  pl: {
+    home: "Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!",
+    wydarzenia: "Wydarzenia w Lumivern: Magiczne Krainy — co miesiąc nowa przygoda sezonowa w grze match-3, od Królestwa Lodu po Święto Serc, a w każdą niedzielę Niedzielne Wyzwanie.",
+    krainy: "Krainy Lumivern: Magiczne Krainy — dziesięć baśniowych krain w dwóch sezonach gry match-3, od Szmaragdowego Lasu po Serce Lumivern. Mapa wciąż rośnie.",
+    bohaterowie: "Bohaterowie i fabuła Lumivern: Magiczne Krainy — poznaj Lumi i bohaterów baśniowej gry match-3 oraz historię Serca Lumivern.",
+    roadmapa: "Roadmapa Lumivern: Magiczne Krainy — sezony, krainy i wydarzenia gry match-3: co już jest w grze i co przygotowuje studio Tryb7.",
+    wsparcie: "Wsparcie graczy Lumivern: Magiczne Krainy — odpowiedzi na pytania o darmową grę match-3 na Androida i kontakt ze studiem Tryb7."
+  },
+  en: {
+    home: "Lumivern: Magic Realms — a free match-3 puzzle game for Android. Match crystals, rebuild realms with stars and play a new event every month. Get it on Google Play!",
+    wydarzenia: "Events in Lumivern: Magic Realms — a new seasonal adventure in the match-3 game every month, from Kingdom of Ice to Festival of Hearts, plus a Sunday Challenge every week.",
+    krainy: "The realms of Lumivern: Magic Realms — ten fairytale realms across two seasons of the match-3 game, from the Emerald Forest to the Heart of Lumivern. The map keeps growing.",
+    bohaterowie: "Heroes and story of Lumivern: Magic Realms — meet Lumi and the heroes of the fairytale match-3 game, and discover the story of the Heart of Lumivern.",
+    roadmapa: "Lumivern: Magic Realms roadmap — seasons, realms and events in the match-3 game: what is already in the game and what Tryb7 Studio is preparing next.",
+    wsparcie: "Player support for Lumivern: Magic Realms — answers about the free match-3 game for Android and how to contact Tryb7 Studio."
+  }
+};
+function updateSeo(page){
+  var url = "https://lumivern.pl" + PAGE_PATHS[page];
+  document.title = TITLES[LANG][page];
+  document.getElementById("canonical").setAttribute("href", url);
+  document.getElementById("og-url").setAttribute("content", url);
+  document.getElementById("meta-desc").setAttribute("content", DESCS[LANG][page]);
+  document.getElementById("og-title").setAttribute("content", TITLES[LANG][page]);
+  document.getElementById("og-desc").setAttribute("content", DESCS[LANG][page]);
+  document.getElementById("twitter-title").setAttribute("content", TITLES[LANG][page]);
+  document.getElementById("twitter-desc").setAttribute("content", DESCS[LANG][page]);
+}
 var currentPage = "home";
 var menuBtn = document.getElementById("menu-btn");
 var navLinks = document.getElementById("nav-links");
@@ -1792,10 +1894,8 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape") closeMenu();
 });
 
-var firstRoute = true;
-function applyRoute(){
-  var key = location.hash.replace(/^#/, "");
-  var page = ROUTES[key] || "home";
+function applyRoute(page, scrollTop){
+  document.documentElement.setAttribute("data-route", page);
   document.querySelectorAll(".page").forEach(function(el){
     el.hidden = el.getAttribute("data-page") !== page;
   });
@@ -1804,13 +1904,38 @@ function applyRoute(){
     else a.removeAttribute("aria-current");
   });
   currentPage = page;
-  document.title = TITLES[LANG][page];
+  updateSeo(page);
   closeMenu();
-  if (!firstRoute) window.scrollTo({top: 0, left: 0, behavior: "instant"});
-  firstRoute = false;
+  if (scrollTop) window.scrollTo({top: 0, left: 0, behavior: "instant"});
 }
-window.addEventListener("hashchange", applyRoute);
-applyRoute();
+function navigate(page){
+  if (location.pathname !== PAGE_PATHS[page]) {
+    try { history.pushState({page: page}, "", PAGE_PATHS[page]); } catch (e) {}
+  }
+  applyRoute(page, true);
+}
+/* internal links use real paths; intercept so navigation stays in-page */
+document.addEventListener("click", function(e){
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest ? e.target.closest('a[href^="/"]') : null;
+  if (!a || a.target === "_blank") return;
+  var page = PATH_PAGES[a.getAttribute("href")];
+  if (!page) return;
+  e.preventDefault();
+  navigate(page);
+});
+window.addEventListener("popstate", function(){
+  applyRoute(pageFromPath(location.pathname), true);
+});
+/* an old #/... address pasted or bookmarked while the page is open */
+window.addEventListener("hashchange", function(){
+  var key = location.hash.replace(/^#/, "");
+  if (!Object.prototype.hasOwnProperty.call(LEGACY_HASH, key)) return;
+  var page = LEGACY_HASH[key];
+  try { history.replaceState({page: page}, "", PAGE_PATHS[page]); } catch (e) {}
+  applyRoute(page, true);
+});
+applyRoute(pageFromPath(location.pathname), false);
 
 /* ---------- language switching ---------- */
 function applyLanguage(lang, save){
@@ -1822,16 +1947,10 @@ function applyLanguage(lang, save){
     btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === LANG ? "true" : "false");
   });
   document.getElementById("lang-switch").setAttribute("aria-label", t("Język strony", "Site language"));
-  var seoTitle = t("Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7", "Lumivern: Magic Realms — free match-3 game for Android | Tryb7");
-  var seoDesc = t("Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!", "Lumivern: Magic Realms — a free match-3 puzzle game for Android. Match crystals, rebuild realms with stars and play a new event every month. Get it on Google Play!");
   var seoImageAlt = t("Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy", "Lumi with a pink crystal heart, with a castle by a lake at dusk behind her — artwork from the match-3 game Lumivern: Magic Realms");
-  document.getElementById("meta-desc").setAttribute("content", seoDesc);
-  document.getElementById("og-title").setAttribute("content", seoTitle);
-  document.getElementById("og-desc").setAttribute("content", seoDesc);
   document.getElementById("og-image-alt").setAttribute("content", seoImageAlt);
-  document.getElementById("twitter-title").setAttribute("content", seoTitle);
-  document.getElementById("twitter-desc").setAttribute("content", seoDesc);
   document.getElementById("twitter-image-alt").setAttribute("content", seoImageAlt);
+  updateSeo(currentPage);
   document.querySelector('meta[property="og:locale"]').setAttribute("content", t("pl_PL", "en_US"));
   document.querySelector('meta[property="og:locale:alternate"]').setAttribute("content", t("en_US", "pl_PL"));
   applyStatic();
