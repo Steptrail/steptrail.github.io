@@ -4,9 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta id="meta-desc" name="description" content="Lumivern: Magiczne Krainy — baśniowa gra match-3 studia Tryb7. Setki poziomów, dziesięć krain i kolejne w drodze, odbudowa za gwiazdki i wydarzenia co miesiąc. Pobierz w Google Play.">
-<link rel="icon" href="data:,">
-<title>Lumivern: Magiczne Krainy — gra match-3 | Tryb7</title>
+<title>Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7</title>
+<meta id="meta-desc" name="description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Tryb7">
+<meta name="theme-color" content="#150a2e">
+<link rel="canonical" href="https://lumivern.pl/">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/img-01.webp" media="(min-width: 881px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img-02.webp" media="(max-width: 880px)" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumivern: Magiczne Krainy">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta id="og-title" property="og:title" content="Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7">
+<meta id="og-desc" property="og:description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
+<meta property="og:url" content="https://lumivern.pl/">
+<meta property="og:image" content="https://lumivern.pl/assets/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta id="og-image-alt" property="og:image:alt" content="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
+<meta name="twitter:card" content="summary_large_image">
+<meta id="twitter-title" name="twitter:title" content="Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7">
+<meta id="twitter-desc" name="twitter:description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
+<meta name="twitter:image" content="https://lumivern.pl/assets/og-cover.jpg">
+<meta id="twitter-image-alt" name="twitter:image:alt" content="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["VideoGame", "MobileApplication"],
+  "name": "Lumivern: Magiczne Krainy",
+  "alternateName": "Lumivern: Magic Realms",
+  "description": "Darmowa gra logiczna match-3 na Androida: łącz kryształy, odbudowuj baśniowe krainy za gwiazdki, poznawaj bohaterów i graj w wydarzenia sezonowe co miesiąc.",
+  "url": "https://lumivern.pl/",
+  "image": "https://lumivern.pl/assets/og-cover.jpg",
+  "genre": ["Match-3", "Gra logiczna", "Puzzle"],
+  "gamePlatform": "Android",
+  "operatingSystem": "Android",
+  "applicationCategory": "GameApplication",
+  "contentRating": "PEGI 3",
+  "inLanguage": ["pl", "en", "de", "fr", "es", "it", "pt", "nl", "cs", "uk", "ja", "ko"],
+  "isAccessibleForFree": true,
+  "author": {"@type": "Organization", "name": "Tryb7", "url": "https://lumivern.pl/"},
+  "publisher": {"@type": "Organization", "name": "Tryb7", "url": "https://lumivern.pl/"},
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "PLN",
+    "availability": "https://schema.org/InStock",
+    "url": "https://play.google.com/store/apps/details?id=lumivern.com"
+  },
+  "sameAs": ["https://play.google.com/store/apps/details?id=lumivern.com"]
+}
+</script>
 <script>
 (function(){
   var lang = null;
@@ -72,11 +124,14 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(21,10,46,.88);
              linear-gradient(to left,rgba(21,10,46,.55) 0%,rgba(21,10,46,0) 55%)}
 .hero-in{position:relative;z-index:1;width:100%;padding:120px 24px 72px}
 .hero-copy{max-width:540px;margin-left:auto}
-.hero .genre{font-weight:900;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);
+.hero h1{font-weight:400}
+.hero .genre{display:block;font-family:"Nunito",system-ui,sans-serif;font-weight:900;font-size:.85rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--mint);
   text-shadow:0 2px 14px rgba(10,4,30,.8)}
-.hero h1{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(4rem,9vw,6.8rem);
+.hero .h1-name{display:block;font-family:"Marcellus",serif;font-size:clamp(4rem,9vw,6.8rem);
   line-height:1.02;margin:10px 0 4px;text-shadow:0 4px 30px rgba(10,4,30,.75)}
-.hero .subtitle{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:900;color:var(--gold);
+.hero .subtitle{display:block;font-family:"Nunito",system-ui,sans-serif;
+  font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:900;color:var(--gold);
   letter-spacing:.14em;text-transform:uppercase;text-shadow:0 2px 16px rgba(10,4,30,.85)}
 .hero p.lead{margin:22px 0 32px;color:#efe6fb;text-shadow:0 2px 16px rgba(10,4,30,.9)}
 .hero-note{margin-top:18px;color:#e6dbf7;font-weight:800;font-size:.95rem;
@@ -454,18 +509,21 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 <header class="hero">
   <div class="hero-media">
     <picture>
-      <source media="(max-width:880px)" srcset="assets/img-01.webp">
-      <img class="hero-art" src="assets/img-02.webp" width="1920" height="913" fetchpriority="high"
-           alt="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu">
+      <source media="(max-width:880px)" srcset="assets/img-02.webp">
+      <img class="hero-art" src="assets/img-01.webp" width="1920" height="913" fetchpriority="high"
+           alt="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
     </picture>
   </div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="genre">Gra match-3 · Studio Tryb7</p>
-      <h1>Lumivern</h1>
-      <p class="subtitle">Magiczne Krainy</p>
+      <h1>
+        <span class="genre">Gra match-3 · Studio Tryb7</span>
+        <span class="h1-name">Lumivern</span>
+        <span class="subtitle">Magiczne Krainy</span>
+      </h1>
       <p class="lead">Wyrusz z Lumi, przewodniczką po Lumivern, przez baśniowe krainy:
-        łącz kryształy, zbieraj gwiazdki i odbudowuj magiczny świat, który wciąż rośnie.</p>
+        w tej darmowej grze logicznej łączysz kryształy, zbierasz gwiazdki
+        i odbudowujesz magiczny świat, który wciąż rośnie.</p>
       <a class="play-btn" href="https://play.google.com/store/apps/details?id=lumivern.com" target="_blank" rel="noopener"
          aria-label="Pobierz Lumivern: Magiczne Krainy z Google Play">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 2.3 13.7 12 3.6 21.7c-.4-.3-.6-.9-.6-1.7V4c0-.8.2-1.4.6-1.7Z"/><path fill="#ffe45c" d="m17.4 8.3-3.7 3.7L4.5 2.7c.3-.3.9-.4 1.6 0l11.3 5.6Z"/><path fill="#ff5c7a" d="m17.4 15.7-11.3 5.6c-.7.4-1.3.3-1.6 0l9.2-9.3 3.7 3.7Z"/><path fill="#3ddc84" d="m21 10.3-3.6-2-3.9 3.7 3.9 3.7 3.6-2c1-.6 1-2.8 0-3.4Z"/></svg>
@@ -535,9 +593,10 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 <section class="features">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Spokojna gra, w którą gra się codziennie</h2>
-      <p class="lead">Każdy poziom ma własny cel i limit ruchów. Bez pośpiechu i bez przemocy —
-        za to z fabułą, bohaterami i światem, który wraca do życia.</p>
+      <h2>Spokojna gra match-3, w którą gra się codziennie</h2>
+      <p class="lead">Lumivern to darmowa gra logiczna, w której każdy poziom ma własny cel
+        i limit ruchów. Bez pośpiechu i bez przemocy — za to z fabułą, bohaterami
+        i światem, który wraca do życia.</p>
     </div>
 
     <div class="feature">
@@ -580,8 +639,8 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
        alt="Lumi przy otwartej bramie z różanymi łukami i kryształowymi sercami">
   <div class="wrap final-in">
     <h2>Brama do Lumivern stoi otworem</h2>
-    <p>Zacznij od pierwszego poziomu w Szmaragdowym Lesie
-      i zobacz, dokąd zaprowadzi Cię droga Lumi.</p>
+    <p>Zacznij przygodę w darmowej grze match-3 od pierwszego poziomu
+      w Szmaragdowym Lesie i zobacz, dokąd zaprowadzi Cię droga Lumi.</p>
     <a class="play-btn" href="https://play.google.com/store/apps/details?id=lumivern.com" target="_blank" rel="noopener"
        aria-label="Pobierz Lumivern: Magiczne Krainy z Google Play">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 2.3 13.7 12 3.6 21.7c-.4-.3-.6-.9-.6-1.7V4c0-.8.2-1.4.6-1.7Z"/><path fill="#ffe45c" d="m17.4 8.3-3.7 3.7L4.5 2.7c.3-.3.9-.4 1.6 0l11.3 5.6Z"/><path fill="#ff5c7a" d="m17.4 15.7-11.3 5.6c-.7.4-1.3.3-1.6 0l9.2-9.3 3.7 3.7Z"/><path fill="#3ddc84" d="m21 10.3-3.6-2-3.9 3.7 3.9 3.7 3.6-2c1-.6 1-2.8 0-3.4Z"/></svg>
@@ -1153,7 +1212,7 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 
 <dialog id="land-modal" aria-labelledby="modal-title">
   <div class="modal-card">
-    <img id="modal-img" src="assets/img-02.webp" alt="">
+    <img id="modal-img" src="assets/img-01.webp" alt="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
     <div class="modal-body">
       <div class="roman" id="modal-roman"></div>
       <h3 id="modal-title"></h3>
@@ -1175,10 +1234,10 @@ var EN = {
   "Roadmapa": "Roadmap",
   "Wsparcie": "Support",
   "Pobierz grę": "Get the game",
-  "Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu": "Lumi with a pink crystal heart, with a castle by a lake at dusk behind her",
+  "Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy": "Lumi with a pink crystal heart, with a castle by a lake at dusk behind her — artwork from the match-3 game Lumivern: Magic Realms",
   "Gra match-3 · Studio Tryb7": "Match-3 game · Tryb7 Studio",
   "Magiczne Krainy": "Magic Realms",
-  "Wyrusz z Lumi, przewodniczką po Lumivern, przez baśniowe krainy: łącz kryształy, zbieraj gwiazdki i odbudowuj magiczny świat, który wciąż rośnie.": "Set out with Lumi, your guide to Lumivern, through fairytale realms: match crystals, collect stars and rebuild a magical world that keeps on growing.",
+  "Wyrusz z Lumi, przewodniczką po Lumivern, przez baśniowe krainy: w tej darmowej grze logicznej łączysz kryształy, zbierasz gwiazdki i odbudowujesz magiczny świat, który wciąż rośnie.": "Set out with Lumi, your guide to Lumivern, through fairytale realms: in this free puzzle game you match crystals, collect stars and rebuild a magical world that keeps on growing.",
   "Pobierz Lumivern: Magiczne Krainy z Google Play": "Get Lumivern: Magic Realms on Google Play",
   "Pobierz z": "Get it on",
   "· Android · 12 języków, w tym polski": "· Android · 12 languages, including English",
@@ -1200,8 +1259,8 @@ var EN = {
   "Niedzielne Wyzwanie": "Sunday Challenge",
   "W każdą niedzielę w Lumivern czeka osobne wyzwanie — krótka, niedzielna porcja gry obok głównej kampanii. Zajrzyj w niedzielę i sprawdź, co przygotowała Lumi.": "Every Sunday, a special challenge awaits in Lumivern — a short Sunday session alongside the main campaign. Drop in on Sunday and see what Lumi has prepared.",
   "Najbliższa niedziela": "Next Sunday",
-  "Spokojna gra, w którą gra się codziennie": "A calm game you'll play every day",
-  "Każdy poziom ma własny cel i limit ruchów. Bez pośpiechu i bez przemocy — za to z fabułą, bohaterami i światem, który wraca do życia.": "Every level has its own goal and move limit. No rush and no violence — instead, a story, heroes and a world coming back to life.",
+  "Spokojna gra match-3, w którą gra się codziennie": "A calm match-3 game you'll play every day",
+  "Lumivern to darmowa gra logiczna, w której każdy poziom ma własny cel i limit ruchów. Bez pośpiechu i bez przemocy — za to z fabułą, bohaterami i światem, który wraca do życia.": "Lumivern is a free puzzle game where every level has its own goal and move limit. No rush and no violence — instead, a story, heroes and a world coming back to life.",
   "Kryształowa grota z wodospadem i fioletowymi oraz turkusowymi kryształami": "A crystal grotto with a waterfall and purple and turquoise crystals",
   "Łącz kryształy i wykonuj cele": "Match crystals and complete goals",
   "Układaj co najmniej trzy jednakowe klocki. Na planszach czekają lód, skrzynie, łańcuchy, pnącza i bursztyn — każda przeszkoda wymaga innego pomysłu, a boostery pomagają, gdy plansza stawia opór.": "Line up at least three matching tiles. Boards hold ice, crates, chains, vines and amber — every obstacle calls for a different idea, and boosters help when a board puts up a fight.",
@@ -1214,7 +1273,7 @@ var EN = {
   "Poznaj ich na podstronie Bohaterowie": "Meet them on the Heroes page",
   "Lumi przy otwartej bramie z różanymi łukami i kryształowymi sercami": "Lumi by an open gate with rose arches and crystal hearts",
   "Brama do Lumivern stoi otworem": "The gate to Lumivern stands open",
-  "Zacznij od pierwszego poziomu w Szmaragdowym Lesie i zobacz, dokąd zaprowadzi Cię droga Lumi.": "Start with the first level in the Emerald Forest and see where Lumi's road leads you.",
+  "Zacznij przygodę w darmowej grze match-3 od pierwszego poziomu w Szmaragdowym Lesie i zobacz, dokąd zaprowadzi Cię droga Lumi.": "Start your adventure in this free match-3 game with the first level in the Emerald Forest and see where Lumi's road leads you.",
   "Wydarzenia w Lumivern": "Events in Lumivern",
   "Co miesiąc nowa przygoda sezonowa, a w każdą niedzielę osobne wyzwanie. Odliczaj razem z nami i bądź w grze na czas.": "A new seasonal adventure every month, plus a special challenge every Sunday. Count down with us and be in the game on time.",
   "Co miesiąc nowa przygoda": "A new adventure every month",
@@ -1542,7 +1601,10 @@ function renderGrid(id, lands){
     var thumb = document.createElement("span");
     thumb.className = "thumb";
     var img = document.createElement("img");
-    img.src = land.img; img.alt = ""; img.loading = "lazy";
+    img.src = land.img;
+    img.alt = t("Mapa krainy ", "Map of the realm ") + land.name +
+      t(" z gry match-3 Lumivern: Magiczne Krainy", " from the match-3 game Lumivern: Magic Realms");
+    img.loading = "lazy";
     thumb.appendChild(img);
     var roman = document.createElement("span");
     roman.className = "roman"; roman.textContent = land.roman;
@@ -1700,20 +1762,20 @@ var ROUTES = {
 };
 var TITLES = {
   pl: {
-    home: "Lumivern: Magiczne Krainy — gra match-3 | Tryb7",
-    wydarzenia: "Wydarzenia — Lumivern: Magiczne Krainy",
-    krainy: "Krainy — Lumivern: Magiczne Krainy",
-    bohaterowie: "Bohaterowie i fabuła — Lumivern: Magiczne Krainy",
-    roadmapa: "Roadmapa — Lumivern: Magiczne Krainy",
-    wsparcie: "Wsparcie — Lumivern: Magiczne Krainy"
+    home: "Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7",
+    wydarzenia: "Wydarzenia — Lumivern: Magiczne Krainy, gra match-3",
+    krainy: "Krainy — Lumivern: Magiczne Krainy, gra match-3",
+    bohaterowie: "Bohaterowie i fabuła — Lumivern: Magiczne Krainy, gra match-3",
+    roadmapa: "Roadmapa — Lumivern: Magiczne Krainy, gra match-3",
+    wsparcie: "Wsparcie — Lumivern: Magiczne Krainy, gra match-3"
   },
   en: {
-    home: "Lumivern: Magic Realms — match-3 game | Tryb7",
-    wydarzenia: "Events — Lumivern: Magic Realms",
-    krainy: "Realms — Lumivern: Magic Realms",
-    bohaterowie: "Heroes and story — Lumivern: Magic Realms",
-    roadmapa: "Roadmap — Lumivern: Magic Realms",
-    wsparcie: "Support — Lumivern: Magic Realms"
+    home: "Lumivern: Magic Realms — free match-3 game for Android | Tryb7",
+    wydarzenia: "Events — Lumivern: Magic Realms match-3 game",
+    krainy: "Realms — Lumivern: Magic Realms match-3 game",
+    bohaterowie: "Heroes and story — Lumivern: Magic Realms match-3 game",
+    roadmapa: "Roadmap — Lumivern: Magic Realms match-3 game",
+    wsparcie: "Support — Lumivern: Magic Realms match-3 game"
   }
 };
 var currentPage = "home";
@@ -1764,9 +1826,18 @@ function applyLanguage(lang, save){
     btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === LANG ? "true" : "false");
   });
   document.getElementById("lang-switch").setAttribute("aria-label", t("Język strony", "Site language"));
-  document.getElementById("meta-desc").setAttribute("content", t(
-    "Lumivern: Magiczne Krainy — baśniowa gra match-3 studia Tryb7. Setki poziomów, dziesięć krain i kolejne w drodze, odbudowa za gwiazdki i wydarzenia co miesiąc. Pobierz w Google Play.",
-    "Lumivern: Magic Realms — a fairytale match-3 game by Tryb7. Hundreds of levels, ten realms and more on the way, rebuilding with stars, and a new event every month. Get it on Google Play."));
+  var seoTitle = t("Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7", "Lumivern: Magic Realms — free match-3 game for Android | Tryb7");
+  var seoDesc = t("Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!", "Lumivern: Magic Realms — a free match-3 puzzle game for Android. Match crystals, rebuild realms with stars and play a new event every month. Get it on Google Play!");
+  var seoImageAlt = t("Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy", "Lumi with a pink crystal heart, with a castle by a lake at dusk behind her — artwork from the match-3 game Lumivern: Magic Realms");
+  document.getElementById("meta-desc").setAttribute("content", seoDesc);
+  document.getElementById("og-title").setAttribute("content", seoTitle);
+  document.getElementById("og-desc").setAttribute("content", seoDesc);
+  document.getElementById("og-image-alt").setAttribute("content", seoImageAlt);
+  document.getElementById("twitter-title").setAttribute("content", seoTitle);
+  document.getElementById("twitter-desc").setAttribute("content", seoDesc);
+  document.getElementById("twitter-image-alt").setAttribute("content", seoImageAlt);
+  document.querySelector('meta[property="og:locale"]').setAttribute("content", t("pl_PL", "en_US"));
+  document.querySelector('meta[property="og:locale:alternate"]').setAttribute("content", t("en_US", "pl_PL"));
   applyStatic();
   renderGrid("grid-s1", landsFor("s1"));
   renderGrid("grid-s2", landsFor("s2"));
