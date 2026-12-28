@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Lumivern: Magiczne Krainy — baśniowa gra match-3 studia Tryb7. Setki poziomów, dziesięć krain i kolejne w drodze, odbudowa za gwiazdki i wydarzenia co miesiąc. Pobierz w Google Play.">
+<meta id="meta-desc" name="description" content="Lumivern: Magiczne Krainy — baśniowa gra match-3 studia Tryb7. Setki poziomów, dziesięć krain i kolejne w drodze, odbudowa za gwiazdki i wydarzenia co miesiąc. Pobierz w Google Play.">
 <link rel="icon" href="data:,">
 <title>Lumivern: Magiczne Krainy — gra match-3 | Tryb7</title>
+<script>
+(function(){
+  var lang = null;
+  try { lang = localStorage.getItem("lumivern-lang"); } catch (e) {}
+  if (lang !== "pl" && lang !== "en") {
+    lang = (navigator.language || "").toLowerCase().indexOf("pl") === 0 ? "pl" : "en";
+  }
+  window.__lumivernLang = lang;
+  document.documentElement.lang = lang;
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -32,12 +43,12 @@ h2{font-size:clamp(2rem,4.6vw,2.9rem);font-weight:900;line-height:1.12;letter-sp
 /* ---------- nav ---------- */
 nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(21,10,46,.88);
   backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav-in{display:flex;align-items:center;gap:28px;height:64px}
+.nav-in{display:flex;align-items:center;gap:18px;height:64px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
 .brand .b-name{font-family:"Marcellus",serif;font-size:1.45rem;color:var(--ink)}
 .brand .b-studio{font-size:.7rem;font-weight:900;letter-spacing:.24em;color:var(--gold)}
-.nav-links{margin-left:auto;display:flex;align-items:center;gap:26px}
-.nav-links a{text-decoration:none;font-weight:800;font-size:.95rem;color:var(--muted);padding:8px 2px}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:18px}
+.nav-links a{text-decoration:none;font-weight:800;font-size:.95rem;color:var(--muted);padding:8px 2px;white-space:nowrap}
 .nav-links a:hover{color:var(--ink)}
 .nav-cta{background:var(--mint);color:var(--mint-dark) !important;border-radius:999px;padding:10px 22px !important}
 .nav-cta:hover{background:#6ff0d4}
@@ -391,6 +402,27 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 .contact-body .mail:hover{background:#6ff0d4}
 .contact-body .privacy{display:block;margin-top:16px;color:var(--mint);font-weight:800}
 @media(max-width:900px){.support-grid{grid-template-columns:1fr}.contact-card{position:static}}
+
+/* ---------- language switch PL | EN ---------- */
+.lang-switch{display:inline-flex;flex:none;gap:2px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-switch button{font:inherit;font-weight:900;font-size:.82rem;letter-spacing:.06em;
+  color:var(--muted);background:transparent;border:none;border-radius:999px;
+  padding:6px 13px;min-height:36px;cursor:pointer}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button[aria-pressed="true"]{background:var(--mint);color:var(--mint-dark)}
+@media(max-width:1020px){
+  .lang-switch{order:2;margin-left:auto}
+  .menu-btn{order:3;margin-left:0}
+}
+@media(max-width:640px){
+  .nav-in{gap:12px}
+  .brand .b-name{font-size:1.3rem}
+  .brand .b-studio{display:none}
+  .menu-label{display:none}
+  .menu-btn{padding:9px 14px}
+  .lang-switch button{padding:6px 11px}
+}
 </style>
 </head>
 <body>
@@ -398,8 +430,8 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 <nav>
   <div class="wrap nav-in">
     <a class="brand" href="#/"><span class="b-name">Lumivern</span><span class="b-studio">TRYB7</span></a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">
-      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">Menu</span>
     </button>
     <div class="nav-links" id="nav-links">
       <a href="#/" data-route="home">Strona główna</a>
@@ -409,6 +441,10 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
       <a href="#/roadmapa" data-route="roadmapa">Roadmapa</a>
       <a href="#/wsparcie" data-route="wsparcie">Wsparcie</a>
       <a class="nav-cta" href="https://play.google.com/store/apps/details?id=lumivern.com" target="_blank" rel="noopener">Pobierz grę</a>
+    </div>
+    <div class="lang-switch" id="lang-switch" role="group" aria-label="Język strony">
+      <button type="button" data-lang-btn="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
     </div>
   </div>
 </nav>
@@ -1128,6 +1164,267 @@ dialog::backdrop{background:rgba(8,3,24,.85)}
 </dialog>
 
 <script>
+/* ---------- language PL / EN ---------- */
+var LANG = window.__lumivernLang === "en" ? "en" : "pl";
+function t(pl, en){ return LANG === "en" ? en : pl; }
+var EN = {
+  "Strona główna": "Home",
+  "Wydarzenia": "Events",
+  "Krainy": "Realms",
+  "Bohaterowie": "Heroes",
+  "Roadmapa": "Roadmap",
+  "Wsparcie": "Support",
+  "Pobierz grę": "Get the game",
+  "Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu": "Lumi with a pink crystal heart, with a castle by a lake at dusk behind her",
+  "Gra match-3 · Studio Tryb7": "Match-3 game · Tryb7 Studio",
+  "Magiczne Krainy": "Magic Realms",
+  "Wyrusz z Lumi, przewodniczką po Lumivern, przez baśniowe krainy: łącz kryształy, zbieraj gwiazdki i odbudowuj magiczny świat, który wciąż rośnie.": "Set out with Lumi, your guide to Lumivern, through fairytale realms: match crystals, collect stars and rebuild a magical world that keeps on growing.",
+  "Pobierz Lumivern: Magiczne Krainy z Google Play": "Get Lumivern: Magic Realms on Google Play",
+  "Pobierz z": "Get it on",
+  "· Android · 12 języków, w tym polski": "· Android · 12 languages, including English",
+  "Najbliższe wydarzenia w Lumivern": "Upcoming events in Lumivern",
+  "Teraz w Lumivern": "Now in Lumivern",
+  "Wydarzenie sezonowe i cotygodniowe wyzwanie — odliczaj razem z nami i bądź w grze na czas.": "A seasonal event and a weekly challenge — count down with us and be in the game on time.",
+  "Lumi przed lodową bramą pod zorzą polarną": "Lumi in front of an ice gate beneath the northern lights",
+  "Wydarzenie sezonowe": "Seasonal event",
+  "Królestwo Lodu": "Kingdom of Ice",
+  "Zimowa wyprawa przez zamarznięte ogrody i pałace ze szkła, z własnymi zadaniami, nagrodami i boosterami tylko na mroźne plansze.": "A winter journey through frozen gardens and palaces of glass, with its own quests, rewards and boosters made only for frosty boards.",
+  "Dni": "Days",
+  "Godziny": "Hours",
+  "Minuty": "Minutes",
+  "Sekundy": "Seconds",
+  "Start: 1 stycznia 2027": "Starts: January 1, 2027",
+  "Pobierz Lumivern: Magiczne Krainy z Google Play i zagraj w Królestwo Lodu": "Get Lumivern: Magic Realms on Google Play and play Kingdom of Ice",
+  "Kryształowa grota z wodospadem": "A crystal grotto with a waterfall",
+  "Co tydzień": "Every week",
+  "Niedzielne Wyzwanie": "Sunday Challenge",
+  "W każdą niedzielę w Lumivern czeka osobne wyzwanie — krótka, niedzielna porcja gry obok głównej kampanii. Zajrzyj w niedzielę i sprawdź, co przygotowała Lumi.": "Every Sunday, a special challenge awaits in Lumivern — a short Sunday session alongside the main campaign. Drop in on Sunday and see what Lumi has prepared.",
+  "Najbliższa niedziela": "Next Sunday",
+  "Spokojna gra, w którą gra się codziennie": "A calm game you'll play every day",
+  "Każdy poziom ma własny cel i limit ruchów. Bez pośpiechu i bez przemocy — za to z fabułą, bohaterami i światem, który wraca do życia.": "Every level has its own goal and move limit. No rush and no violence — instead, a story, heroes and a world coming back to life.",
+  "Kryształowa grota z wodospadem i fioletowymi oraz turkusowymi kryształami": "A crystal grotto with a waterfall and purple and turquoise crystals",
+  "Łącz kryształy i wykonuj cele": "Match crystals and complete goals",
+  "Układaj co najmniej trzy jednakowe klocki. Na planszach czekają lód, skrzynie, łańcuchy, pnącza i bursztyn — każda przeszkoda wymaga innego pomysłu, a boostery pomagają, gdy plansza stawia opór.": "Line up at least three matching tiles. Boards hold ice, crates, chains, vines and amber — every obstacle calls for a different idea, and boosters help when a board puts up a fight.",
+  "Różowy pałac nad jeziorem o zachodzie słońca, połączony złotym mostem": "A pink palace by a lake at sunset, joined by a golden bridge",
+  "Odbudowuj krainy za gwiazdki": "Rebuild realms with stars",
+  "Za ukończone poziomy zdobywasz gwiazdki. Wydajesz je na odbudowę — krok po kroku przywracasz zamkom, ogrodom i ścieżkom dawny blask, a kampania rośnie falami nowych krain.": "Completing levels earns you stars. Spend them on rebuilding — step by step, castles, gardens and paths regain their former glow, and the campaign grows in waves of new realms.",
+  "Lumi przed otwartą, świetlistą bramą": "Lumi in front of an open, glowing gate",
+  "Poznawaj bohaterów": "Meet the heroes",
+  "Lumi nie podróżuje sama. W każdej krainie czeka nowy bohater i kolejny rozdział historii, a ich losy zbiera Księga bohaterów.": "Lumi does not travel alone. A new hero and another chapter of the story await in every realm, and the Book of Heroes gathers their fates.",
+  "Poznaj ich na podstronie Bohaterowie": "Meet them on the Heroes page",
+  "Lumi przy otwartej bramie z różanymi łukami i kryształowymi sercami": "Lumi by an open gate with rose arches and crystal hearts",
+  "Brama do Lumivern stoi otworem": "The gate to Lumivern stands open",
+  "Zacznij od pierwszego poziomu w Szmaragdowym Lesie i zobacz, dokąd zaprowadzi Cię droga Lumi.": "Start with the first level in the Emerald Forest and see where Lumi's road leads you.",
+  "Wydarzenia w Lumivern": "Events in Lumivern",
+  "Co miesiąc nowa przygoda sezonowa, a w każdą niedzielę osobne wyzwanie. Odliczaj razem z nami i bądź w grze na czas.": "A new seasonal adventure every month, plus a special challenge every Sunday. Count down with us and be in the game on time.",
+  "Co miesiąc nowa przygoda": "A new adventure every month",
+  "Obok głównej kampanii Lumivern żyje rytmem pór roku. Każde wydarzenie ma własne obszary, zadania, nagrody i tematyczne boostery.": "Alongside the main campaign, Lumivern follows the rhythm of the seasons. Every event has its own areas, quests, rewards and themed boosters.",
+  "Styczeń": "January",
+  "Zimowa wyprawa przez zamarznięte ogrody i pałace ze szkła. Śnieżyce, lodowe pryzmaty i boostery, które działają tylko w mroźnym królestwie.": "A winter journey through frozen gardens and palaces of glass. Snowstorms, ice prisms and boosters that only work in the frozen kingdom.",
+  "Różowy pałac serc nad jeziorem o zachodzie słońca": "A pink palace of hearts by a lake at sunset",
+  "Luty": "February",
+  "Święto Serc": "Festival of Hearts",
+  "Różane ogrody, kryształowe serca i pałac nad jeziorem. Ciepła, walentynkowa przygoda z własną kolekcją i nagrodami.": "Rose gardens, crystal hearts and a palace by the lake. A warm Valentine's adventure with its own collection and rewards.",
+  "Kalendarz wydarzeń": "Event calendar",
+  "Rok w Lumivern ma dwanaście odsłon — każde wydarzenie to własny motyw, obszary, zadania i nagrody.": "A year in Lumivern has twelve chapters — every event brings its own theme, areas, quests and rewards.",
+  "Najbliższe": "Up next",
+  "Zamarznięte ogrody i pałace ze szkła pod zorzą.": "Frozen gardens and palaces of glass beneath the aurora.",
+  "Różane ogrody i kryształowe serca nad jeziorem.": "Rose gardens and crystal hearts by the lake.",
+  "Marzec": "March",
+  "Przebudzenie Lasu": "Awakening of the Forest",
+  "Pierwsze kwiaty i ścieżki budzące się po zimie.": "First flowers and paths waking after winter.",
+  "Kwiecień": "April",
+  "Tajemnica Magicznych Jaj": "Mystery of the Magic Eggs",
+  "Ukryte jajka i wiosenne niespodzianki w ogrodach.": "Hidden eggs and spring surprises in the gardens.",
+  "Maj": "May",
+  "Festiwal Kwiatów": "Festival of Flowers",
+  "Kwitnące altany i najbarwniejszy miesiąc roku.": "Blooming gazebos and the most colorful month of the year.",
+  "Czerwiec": "June",
+  "Wyspa Słońca": "Island of the Sun",
+  "Ciepłe brzegi, złoty piasek i letnie światło.": "Warm shores, golden sand and summer light.",
+  "Lipiec": "July",
+  "Zatopione Królestwo": "Sunken Kingdom",
+  "Turkusowa woda i pałace ukryte pod falami.": "Turquoise water and palaces hidden beneath the waves.",
+  "Sierpień": "August",
+  "Noc Spadających Gwiazd": "Night of Shooting Stars",
+  "Letnie niebo, życzenia i świetliste smugi.": "Summer skies, wishes and trails of light.",
+  "Wrzesień": "September",
+  "Zapomniana Biblioteka": "Forgotten Library",
+  "Stare księgi i sekrety dawnych strażników.": "Old books and the secrets of former guardians.",
+  "Październik": "October",
+  "Las Cieni": "Forest of Shadows",
+  "Mgła, dynie i ścieżki, które zmieniają kierunek.": "Fog, pumpkins and paths that change direction.",
+  "Listopad": "November",
+  "Festiwal Światła": "Festival of Light",
+  "Lampiony i blask, który rozprasza jesienny mrok.": "Lanterns and a glow that drives back the autumn dark.",
+  "Grudzień": "December",
+  "Magiczne Święta Lumivern": "Magical Lumivern Holidays",
+  "Świąteczne dekoracje i ciepło na koniec roku.": "Festive decorations and warmth to end the year.",
+  "Droga przez Lumivern": "The road through Lumivern",
+  "Dziesięć krain w dwóch sezonach — i to nie koniec. Mapa Lumivern będzie się wydłużać. Dotknij mapy, aby zobaczyć krainę z bliska.": "Ten realms across two seasons — and that is not the end. The map of Lumivern will keep growing. Tap a map to see a realm up close.",
+  "Wybór sezonu": "Choose a season",
+  "Sezon 1": "Season 1",
+  "Sezon 2": "Season 2",
+  "Pierwsza podróż Lumi — od Szmaragdowego Lasu po Pałac Światła.": "Lumi's first journey — from the Emerald Forest to the Palace of Light.",
+  "Fabuła i bohaterowie": "Story and heroes",
+  "Lumivern to nie tylko plansze. To opowieść o świecie, który stracił swoje światło — i o tych, którzy pomagają mu je odzyskać.": "Lumivern is more than boards. It is the story of a world that lost its light — and of those helping it shine again.",
+  "Początek": "The beginning",
+  "Serce Lumivern rozpadło się na pięć fragmentów": "The Heart of Lumivern broke into five fragments",
+  "Gdy Serce Lumivern pękło, jego światło rozproszyło się po krainach, a zamki, ogrody i ścieżki straciły dawny blask. Kryształy w Szmaragdowym Lesie wciąż pamiętają to światło — i to tam Lumi znajduje pierwszą wskazówkę.": "When the Heart of Lumivern shattered, its light scattered across the realms, and castles, gardens and paths lost their former glow. The crystals in the Emerald Forest still remember that light — and that is where Lumi finds the first clue.",
+  "Odbudowa": "Rebuilding",
+  "Gwiazdki przywracają krainom życie": "Stars bring the realms back to life",
+  "Ruszasz z Lumi śladem fragmentów Serca. Za ukończone poziomy zdobywasz gwiazdki i wydajesz je na odbudowę: mosty, fontanny i pałacowe ogrody krok po kroku wracają do życia, a w każdej krainie czeka bohater, który zna jej tajemnice.": "You follow the fragments of the Heart with Lumi. Completing levels earns stars, and you spend them on rebuilding: bridges, fountains and palace gardens return to life step by step, while a hero who knows each realm's secrets awaits you there.",
+  "Finał sezonu 1 i dalej": "The Season 1 finale and beyond",
+  "Za Bursztynową Bramą czeka drugi świat": "Another world waits beyond the Amber Gate",
+  "W Pałacu Światła Solaria pomaga zrozumieć, co doprowadziło do rozpadu Serca. A gdy pierwsza podróż dobiega końca, otwiera się Bursztynowa Brama — za nią leżą krainy drugiego sezonu, ich strażnicy i prawda o tym, dlaczego Serce samo rozdzieliło swoją moc.": "In the Palace of Light, Solaria helps you understand what led to the Heart breaking apart. And when the first journey ends, the Amber Gate opens — beyond it lie the realms of the second season, their guardians, and the truth about why the Heart divided its own power.",
+  "Portret Lumi z gry Lumivern": "Portrait of Lumi from Lumivern",
+  "Przewodniczka po Lumivern": "Guide to Lumivern",
+  "Ciekawa świata, pogodna i wytrwała. To ona dostrzega pierwszą wskazówkę po rozpadzie Serca i prosi Cię o pomoc w odnalezieniu tego, co ocalało.": "Curious, cheerful and determined. She is the one who spots the first clue after the Heart breaks apart and asks for your help finding what survived.",
+  "Bohaterowie pierwszej podróży": "Heroes of the first journey",
+  "Portret Elary z gry Lumivern": "Portrait of Elara from Lumivern",
+  "Strażniczka lasu": "Guardian of the forest",
+  "Cierpliwa i troskliwa. Zna Szmaragdowy Las od ukrytych ścieżek aż po zarośniętą fontannę i wskazuje Lumi ślady pierwszego fragmentu Serca.": "Patient and caring. She knows the Emerald Forest from its hidden paths to the overgrown fountain, and shows Lumi traces of the Heart's first fragment.",
+  "Szmaragdowy Las": "Emerald Forest",
+  "Portret Astera z gry Lumivern": "Portrait of Aster from Lumivern",
+  "Badacz kryształów": "Crystal researcher",
+  "Dociekliwy i pomysłowy uczeń Asteriona. Kryształowa Dolina jest jego pracownią, a u jej bram kieruje Lumi do swojego mistrza.": "A curious, inventive student of Asterion. The Crystal Valley is his workshop, and at its gates he directs Lumi to his master.",
+  "Kryształowa Dolina": "Crystal Valley",
+  "Portret Asteriona z gry Lumivern": "Portrait of Asterion from Lumivern",
+  "Mistrz kryształów": "Master of crystals",
+  "Spokojny i rozważny. Uczy, że kryształ przechowuje wspomnienia — odczytać je można dopiero, gdy kamieniom przywróci się harmonię.": "Calm and thoughtful. He teaches that a crystal holds memories — they can only be read once harmony is restored to the stones.",
+  "Portret Selene z gry Lumivern": "Portrait of Selene from Lumivern",
+  "Opiekunka archiwum": "Keeper of the archive",
+  "Uważna i tajemnicza. W Księżycowych Ruinach strzeże zapisków o dawnych opiekunach Serca i sprawdza, co zachowało się z historii Noctarisa.": "Attentive and mysterious. In the Moonlit Ruins she guards records of the Heart's former keepers and checks what remains of Noctaris's story.",
+  "Księżycowe Ruiny": "Moonlit Ruins",
+  "Portret Noctarisa z gry Lumivern": "Portrait of Noctaris from Lumivern",
+  "Wędrowiec cienia": "Wanderer of the shadow",
+  "Powściągliwy i zagadkowy dawny opiekun Serca. Jego znak prowadzi od Szmaragdowego Lasu aż do ruin, gdzie wreszcie opowiada, co pamięta.": "Reserved and enigmatic, a former keeper of the Heart. His mark leads from the Emerald Forest to the ruins, where he finally tells what he remembers.",
+  "Portret Aeriona z gry Lumivern": "Portrait of Aerion from Lumivern",
+  "Przewodnik wiatrów": "Guide of the winds",
+  "Odważny i pogodny. Zna ścieżki wiatrów między wyspami Krainy Chmur i pomaga Lumi odnaleźć Aurelię.": "Brave and cheerful. He knows the wind paths between the islands of the Cloud Realm and helps Lumi find Aurelia.",
+  "Kraina Chmur": "Cloud Realm",
+  "Portret Aurelii z gry Lumivern": "Portrait of Aurelia from Lumivern",
+  "Strażniczka niebios": "Guardian of the skies",
+  "Odpowiedzialna i życzliwa. Gdy magiczne mosty przestały łączyć wyspy, wzięła na siebie ich odbudowę.": "Responsible and kind. When the magic bridges stopped joining the islands, she took their rebuilding upon herself.",
+  "Portret Solarii z gry Lumivern": "Portrait of Solaria from Lumivern",
+  "Strażniczka światła": "Guardian of the light",
+  "Mądra i opanowana. W Pałacu Światła opiekuje się pamięcią Serca i wskazuje, od czego zacząć przywracanie mu mocy.": "Wise and composed. In the Palace of Light she cares for the memory of the Heart and shows where restoring its power should begin.",
+  "Pałac Światła": "Palace of Light",
+  "Bohaterowie zza Bursztynowej Bramy": "Heroes from beyond the Amber Gate",
+  "Portret Strażnika Bursztynowej Bramy z gry Lumivern": "Portrait of the Guardian of the Amber Gate from Lumivern",
+  "Strażnik Bursztynowej Bramy": "Guardian of the Amber Gate",
+  "Opiekun przejścia między światami": "Keeper of the passage between worlds",
+  "Powściągliwy i nieufny. Od wieków pilnuje Bramy i nie wpuszcza Lumi dalej bez próby.": "Reserved and distrustful. He has guarded the Gate for centuries and will not let Lumi pass without a trial.",
+  "Głębia Bursztynu": "Amber Depths",
+  "Portret Ogrodniczki Zmierzchu z gry Lumivern": "Portrait of the Twilight Gardener from Lumivern",
+  "Ogrodniczka Zmierzchu": "Twilight Gardener",
+  "Opiekunka uśpionego ogrodu": "Keeper of the sleeping garden",
+  "Cicha i cierpliwa. Zapala świetliki, by magia miała dokąd wracać, i pokazuje siłę małych świateł mieszkańców.": "Quiet and patient. She lights the fireflies so magic has somewhere to return to, showing the power of the inhabitants' small lights.",
+  "Ogrody Zmierzchu": "Twilight Gardens",
+  "Portret Władczyni Zorzy z gry Lumivern": "Portrait of the Sovereign of the Aurora from Lumivern",
+  "Władczyni Zorzy": "Sovereign of the Aurora",
+  "Strażniczka wiatrów między światami": "Guardian of the winds between worlds",
+  "Dumna i sprawiedliwa. To jej wiatry rozesłały fragmenty Serca tam, gdzie mogły zostać odnalezione.": "Proud and just. Her winds scattered the fragments of the Heart where they could be found.",
+  "Lodowe Szczyty Zorzy": "Aurora Ice Peaks",
+  "Portret Bibliotekarza Głębin z gry Lumivern": "Portrait of the Librarian of the Depths from Lumivern",
+  "Bibliotekarz Głębin": "Librarian of the Depths",
+  "Ostatni archiwista dawnego Lumivern": "Last archivist of old Lumivern",
+  "Precyzyjny i dobroduszny. Jego księga przechowuje zapis prawdziwej przyczyny rozpadu Serca.": "Precise and good-natured. His book holds the record of the true cause of the Heart breaking apart.",
+  "Zatopiona Biblioteka": "Sunken Library",
+  "Serce Lumivern w własnej postaci, grafika z gry": "The Heart of Lumivern in its own form, artwork from the game",
+  "Serce Lumivern": "Heart of Lumivern",
+  "Serce w własnej postaci": "The Heart in its own form",
+  "Spokojne i wszechwiedzące. Nie przeciwnik do pokonania, lecz postać, z którą trzeba się porozumieć.": "Calm and all-knowing. Not an opponent to defeat, but a being you must come to an understanding with.",
+  "Roadmapa Lumivern": "Lumivern roadmap",
+  "Świat Lumi rośnie falami krain i sezonów — oto droga, którą już przeszliśmy, i ta, która jest przed nami.": "Lumi's world grows in waves of realms and seasons — here is the road we have traveled, and the one ahead of us.",
+  "Sezon 1 · Krainy I–V": "Season 1 · Realms I–V",
+  "Początek podróży": "The journey begins",
+  "Od Szmaragdowego Lasu przez Kryształową Dolinę, Księżycowe Ruiny i Krainę Chmur po Pałac Światła. Tu poznajesz Lumi, uczysz się łączyć kryształy i po raz pierwszy odbudowujesz krainę za gwiazdki.": "From the Emerald Forest through the Crystal Valley, the Moonlit Ruins and the Cloud Realm to the Palace of Light. Here you meet Lumi, learn to match crystals and rebuild a realm with stars for the first time.",
+  "Mapa Szmaragdowego Lasu": "Map of the Emerald Forest",
+  "Sezon 2 · Krainy VI–X": "Season 2 · Realms VI–X",
+  "Za Bursztynową Bramą": "Beyond the Amber Gate",
+  "Głębia Bursztynu, Ogrody Zmierzchu, Lodowe Szczyty Zorzy, Zatopiona Biblioteka i Serce Lumivern. Nowe klocki, nowe boostery i plansze z portalami oraz murami dzielącymi planszę na części.": "The Amber Depths, Twilight Gardens, Aurora Ice Peaks, the Sunken Library and the Heart of Lumivern. New tiles, new boosters, and boards with portals and walls that split the board into sections.",
+  "Mapa Głębi Bursztynu": "Map of the Amber Depths",
+  "Przez cały rok": "All year round",
+  "Wydarzenia co miesiąc": "Events every month",
+  "Obok kampanii Lumivern żyje rytmem pór roku: co miesiąc nowe wydarzenie z własnymi obszarami, zadaniami, nagrodami i tematycznymi boosterami — od Królestwa Lodu po Magiczne Święta. Zobacz": "Alongside the campaign, Lumivern follows the rhythm of the seasons: a new event every month with its own areas, quests, rewards and themed boosters — from the Kingdom of Ice to the Magical Holidays. See the",
+  "kalendarz wydarzeń": "event calendar",
+  "Pałac Święta Serc nad jeziorem": "The Festival of Hearts palace by the lake",
+  "W przygotowaniu": "In the works",
+  "Kolejne krainy i sezony": "More realms and seasons",
+  "Mapa Lumivern będzie się wydłużać: następne krainy, bohaterowie i rozdziały historii są już w przygotowaniu. Kampania nie ma zamkniętej liczby poziomów — rośnie razem z graczami.": "The map of Lumivern will keep growing: the next realms, heroes and story chapters are already in the works. The campaign has no fixed number of levels — it grows together with its players.",
+  "Co nowego": "What's new",
+  "Ostatnie zmiany w Lumivern, opisane po ludzku — bez technicznych szczegółów.": "The latest changes in Lumivern, in plain words — no technical details.",
+  "Za Bursztynową Bramą: pięć nowych krain": "Beyond the Amber Gate: five new realms",
+  "Drugi sezon prowadzi przez Głębię Bursztynu, Ogrody Zmierzchu, Lodowe Szczyty Zorzy, Zatopioną Bibliotekę i Serce Lumivern. Każda kraina ma własny kolor planszy, bohatera i rozdział historii, a na planszach czekają portale oraz mury dzielące planszę na części.": "The second season leads through the Amber Depths, Twilight Gardens, Aurora Ice Peaks, the Sunken Library and the Heart of Lumivern. Every realm has its own board color, hero and story chapter, and boards hold portals and walls that split them into sections.",
+  "Królestwo Lodu i Święto Serc": "Kingdom of Ice and Festival of Hearts",
+  "Styczniowe Królestwo Lodu i lutowe Święto Serc mają własne obszary, zadania, nagrody, kolekcje i boostery działające tylko w danym wydarzeniu. Do startu Królestwa Lodu odlicza licznik na": "January's Kingdom of Ice and February's Festival of Hearts have their own areas, quests, rewards, collections and boosters that only work in that event. You can count down to the start of Kingdom of Ice on the",
+  "stronie głównej": "home page",
+  "i w zakładce": "and under",
+  "Rozgrywka": "Gameplay",
+  "Czytelniejsze plansze i przeszkody": "Clearer boards and obstacles",
+  "Skrzynie, kamienie, łańcuchy, pnącza i bursztyn wyglądają na planszy dokładnie tak, jak ich ikony celów u góry ekranu, więc od razu wiadomo, co trzeba zebrać. Gdy długo nie widzisz ruchu, gra podpowie możliwe połączenie.": "Crates, stones, chains, vines and amber look on the board exactly like their goal icons at the top of the screen, so you can see at once what to collect. If you cannot spot a move for a while, the game will suggest a possible match.",
+  "Języki": "Languages",
+  "Lumivern w 12 językach": "Lumivern in 12 languages",
+  "Gra mówi między innymi po polsku, angielsku, niemiecku, francusku, hiszpańsku, japońsku i koreańsku — cała historia Lumi i wszystkich bohaterów jest przetłumaczona.": "The game speaks English, Polish, German, French, Spanish, Japanese, Korean and more — the whole story of Lumi and every hero is translated.",
+  "Wsparcie graczy": "Player support",
+  "Odpowiedzi na najczęstsze pytania o Lumivern. Jeśli nie znajdziesz tu swojej sprawy, napisz do nas — odpisujemy osobiście.": "Answers to the most common questions about Lumivern. If you cannot find your issue here, write to us — we reply personally.",
+  "Jak pobrać Lumivern?": "How do I get Lumivern?",
+  "Gra jest dostępna na telefony z Androidem w Google Play:": "The game is available for Android phones on Google Play:",
+  "Lumivern: Magiczne Krainy": "Lumivern: Magic Realms",
+  ". Wystarczy dotknąć przycisku „Pobierz grę” na tej stronie.": ". Just tap the “Get the game” button on this page.",
+  "Czy gra nadaje się dla dzieci?": "Is the game suitable for children?",
+  "Tak — Lumivern ma oznaczenie PEGI 3. To spokojna gra bez przemocy: łączysz kryształy, wykonujesz cele poziomów i odbudowujesz krainy za gwiazdki, poznając przy tym historię Lumi i bohaterów.": "Yes — Lumivern is rated PEGI 3. It is a calm game with no violence: you match crystals, complete level goals and rebuild realms with stars while discovering the story of Lumi and the heroes.",
+  "W jakich językach jest gra?": "Which languages is the game available in?",
+  "W 12 językach, w tym po polsku. Dostępne są między innymi angielski, niemiecki, francuski, hiszpański, japoński i koreański — cała historia i dialogi bohaterów są przetłumaczone.": "In 12 languages, including English and Polish. German, French, Spanish, Japanese and Korean are also available, among others — the whole story and hero dialogue are translated.",
+  "Kiedy odbywają się wydarzenia?": "When do events take place?",
+  "Wydarzenie sezonowe zmienia się co miesiąc — rok zaczyna Królestwo Lodu, a po nim przychodzi Święto Serc. Dodatkowo w każdą niedzielę czeka Niedzielne Wyzwanie. Dokładne odliczanie i kalendarz na cały rok znajdziesz w zakładce": "The seasonal event changes every month — the year begins with Kingdom of Ice, followed by the Festival of Hearts. A Sunday Challenge also awaits every Sunday. You will find the exact countdown and the full-year calendar under",
+  "Utknąłem na poziomie. Co mogę zrobić?": "I'm stuck on a level. What can I do?",
+  "Sprawdź cel u góry planszy — przeszkody na planszy wyglądają dokładnie tak, jak ich ikony celów, więc od razu wiadomo, co trzeba zebrać. Gdy długo nie widzisz ruchu, gra podpowie możliwe połączenie, a boostery pomogą, gdy plansza stawia opór.": "Check the goal at the top of the board — obstacles on the board look exactly like their goal icons, so you can see at once what to collect. If you cannot spot a move for a while, the game will suggest a possible match, and boosters will help when a board puts up a fight.",
+  "Czy kampania ma koniec?": "Does the campaign have an ending?",
+  "Mapa Lumivern wciąż rośnie: po pierwszym sezonie droga prowadzi Za Bursztynową Bramę, a kolejne krainy i rozdziały historii są już w przygotowaniu. Plan rozwoju znajdziesz w zakładce": "The map of Lumivern keeps growing: after the first season, the road leads Beyond the Amber Gate, and more realms and story chapters are already in the works. You will find the development plan under",
+  "Jak zgłosić błąd albo pomysł?": "How do I report a bug or share an idea?",
+  "Napisz na adres": "Write to",
+  "— opisz, na którym poziomie i w jakiej krainie coś poszło nie tak. Pomysły na nowe krainy i wydarzenia też są mile widziane.": "— tell us on which level and in which realm something went wrong. Ideas for new realms and events are welcome too.",
+  "Napisz do Tryb7": "Write to Tryb7",
+  "Lumivern tworzy studio Tryb7. W sprawie gry, błędów i pomysłów pisz śmiało — każdą wiadomość czytamy.": "Lumivern is made by the Tryb7 studio. For anything about the game, bugs or ideas, feel free to write — we read every message.",
+  "Polityka prywatności": "Privacy policy",
+  "Baśniowa gra match-3 studia Tryb7 · PEGI 3 · Android": "A fairytale match-3 game by Tryb7 · PEGI 3 · Android",
+  "© 2026 Tryb7. Wszelkie prawa zastrzeżone.": "© 2026 Tryb7. All rights reserved.",
+  "Google Play i logo Google Play są znakami towarowymi Google LLC.": "Google Play and the Google Play logo are trademarks of Google LLC.",
+  "Zamknij": "Close",
+  "Lumi przy otwartej, świetlistej bramie": "Lumi by an open, glowing gate"
+};
+var staticText = null, staticAttrs = null;
+function collectStatic(){
+  staticText = []; staticAttrs = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var node;
+  while ((node = walker.nextNode())){
+    var tag = node.parentNode && node.parentNode.nodeName;
+    if (tag === "SCRIPT" || tag === "STYLE") continue;
+    if (node.nodeValue.replace(/\s+/g, " ").trim()) staticText.push({node: node, orig: node.nodeValue});
+  }
+  document.querySelectorAll("[alt], [aria-label]").forEach(function(el){
+    ["alt", "aria-label"].forEach(function(attr){
+      if (el.hasAttribute(attr)) staticAttrs.push({el: el, attr: attr, orig: el.getAttribute(attr)});
+    });
+  });
+}
+function applyStatic(){
+  if (!staticText) collectStatic();
+  staticText.forEach(function(item){
+    if (LANG !== "en"){ item.node.nodeValue = item.orig; return; }
+    var key = item.orig.replace(/\s+/g, " ").trim();
+    if (EN[key]) item.node.nodeValue =
+      (/^\s/.test(item.orig) ? " " : "") + EN[key] + (/\s$/.test(item.orig) ? " " : "");
+  });
+  staticAttrs.forEach(function(item){
+    var key = item.orig.replace(/\s+/g, " ").trim();
+    item.el.setAttribute(item.attr, LANG === "en" && EN[key] ? EN[key] : item.orig);
+  });
+}
+
 var LANDS = {
   s1: [
     {roman:"KRAINA I", name:"Szmaragdowy Las", img:"assets/img-23.webp",
@@ -1154,11 +1451,78 @@ var LANDS = {
      desc:"Miejsce, w którym bije serce całego świata — a droga Lumi toczy się dalej."}
   ]
 };
+var LANDS_EN = {
+  "s1": [
+    {
+      "roman": "REALM I",
+      "name": "Emerald Forest",
+      "img": "assets/img-23.webp",
+      "desc": "This is where Lumi's journey begins: green paths, waterfalls and a castle waiting to be rebuilt."
+    },
+    {
+      "roman": "REALM II",
+      "name": "Crystal Valley",
+      "img": "assets/img-25.webp",
+      "desc": "A valley of purple crystals, where the magic of Lumivern shines brightest."
+    },
+    {
+      "roman": "REALM III",
+      "name": "Moonlit Ruins",
+      "img": "assets/img-26.webp",
+      "desc": "Old stone arches and paths bathed in moonlight."
+    },
+    {
+      "roman": "REALM IV",
+      "name": "Cloud Realm",
+      "img": "assets/img-27.webp",
+      "desc": "Garden islands floating above the clouds, full of flowers and quiet."
+    },
+    {
+      "roman": "REALM V",
+      "name": "Palace of Light",
+      "img": "assets/img-28.webp",
+      "desc": "Golden fountains and palace gardens — the finale of the first season."
+    }
+  ],
+  "s2": [
+    {
+      "roman": "REALM VI",
+      "name": "Amber Depths",
+      "img": "assets/img-24.webp",
+      "desc": "Beyond the Amber Gate the world changes color: resin, gold and new obstacles on the boards."
+    },
+    {
+      "roman": "REALM VII",
+      "name": "Twilight Gardens",
+      "img": "assets/img-29.webp",
+      "desc": "Evening gardens, gazebos and flowers that open only at dusk."
+    },
+    {
+      "roman": "REALM VIII",
+      "name": "Aurora Ice Peaks",
+      "img": "assets/img-30.webp",
+      "desc": "Snowy paths beneath the dancing northern lights."
+    },
+    {
+      "roman": "REALM IX",
+      "name": "Sunken Library",
+      "img": "assets/img-31.webp",
+      "desc": "Books and shelves beneath turquoise water — the knowledge of Lumivern's former guardians."
+    },
+    {
+      "roman": "REALM X",
+      "name": "Heart of Lumivern",
+      "img": "assets/img-32.webp",
+      "desc": "The place where the heart of the whole world beats — and Lumi's road goes on."
+    }
+  ]
+};
+function landsFor(key){ return LANG === "en" ? LANDS_EN[key] : LANDS[key]; }
 
 var modal = document.getElementById("land-modal");
 function openLand(land){
   document.getElementById("modal-img").src = land.img;
-  document.getElementById("modal-img").alt = "Mapa krainy: " + land.name;
+  document.getElementById("modal-img").alt = t("Mapa krainy: ", "Map of the realm: ") + land.name;
   document.getElementById("modal-roman").textContent = land.roman;
   document.getElementById("modal-title").textContent = land.name;
   document.getElementById("modal-desc").textContent = land.desc;
@@ -1169,11 +1533,12 @@ modal.addEventListener("click", function(e){ if (e.target === modal) modal.close
 
 function renderGrid(id, lands){
   var grid = document.getElementById(id);
+  grid.innerHTML = "";
   lands.forEach(function(land){
     var b = document.createElement("button");
     b.className = "land";
     b.type = "button";
-    b.setAttribute("aria-label", land.name + " — pokaż mapę krainy");
+    b.setAttribute("aria-label", land.name + t(" — pokaż mapę krainy", " — view the realm map"));
     var thumb = document.createElement("span");
     thumb.className = "thumb";
     var img = document.createElement("img");
@@ -1188,19 +1553,23 @@ function renderGrid(id, lands){
     grid.appendChild(b);
   });
 }
-renderGrid("grid-s1", LANDS.s1);
-renderGrid("grid-s2", LANDS.s2);
+renderGrid("grid-s1", landsFor("s1"));
+renderGrid("grid-s2", landsFor("s2"));
 
 var SEASON_DESCS = {
-  s1: "Pierwsza podróż Lumi — od Szmaragdowego Lasu po Pałac Światła.",
-  s2: "Za Bursztynową Bramą — nowe klocki, nowe boostery i plansze, jakich nie było wcześniej."
+  s1: {pl: "Pierwsza podróż Lumi — od Szmaragdowego Lasu po Pałac Światła.",
+       en: "Lumi's first journey — from the Emerald Forest to the Palace of Light."},
+  s2: {pl: "Za Bursztynową Bramą — nowe klocki, nowe boostery i plansze, jakich nie było wcześniej.",
+       en: "Beyond the Amber Gate — new tiles, new boosters and boards like never before."}
 };
+var currentSeason = "s1";
 function selectSeason(which){
+  currentSeason = which;
   ["s1","s2"].forEach(function(k){
     document.getElementById("tab-" + k).setAttribute("aria-selected", k === which ? "true" : "false");
     document.getElementById("grid-" + k).hidden = k !== which;
   });
-  document.getElementById("season-desc").textContent = SEASON_DESCS[which];
+  document.getElementById("season-desc").textContent = SEASON_DESCS[which][LANG];
 }
 document.getElementById("tab-s1").addEventListener("click", function(){ selectSeason("s1"); });
 document.getElementById("tab-s2").addEventListener("click", function(){ selectSeason("s2"); });
@@ -1244,10 +1613,12 @@ function renderCountdown(kind, targetMs, nowMs){
   });
   return {d: d, h: h, m: m};
 }
-function srText(label, t){
-  return label + ": " + t.d + " " + plural(t.d, "dzień", "dni", "dni") + ", " +
-    t.h + " " + plural(t.h, "godzina", "godziny", "godzin") + ", " +
-    t.m + " " + plural(t.m, "minuta", "minuty", "minut") + ".";
+function srText(label, v){
+  if (LANG === "en") return label + ": " + v.d + (v.d === 1 ? " day, " : " days, ") +
+    v.h + (v.h === 1 ? " hour, " : " hours, ") + v.m + (v.m === 1 ? " minute." : " minutes.");
+  return label + ": " + v.d + " " + plural(v.d, "dzień", "dni", "dni") + ", " +
+    v.h + " " + plural(v.h, "godzina", "godziny", "godzin") + ", " +
+    v.m + " " + plural(v.m, "minuta", "minuty", "minut") + ".";
 }
 function setCd(kind, state, statusText, dateText, sr){
   each('[data-cd-box="' + kind + '"]', function(el){ el.hidden = state !== "count"; });
@@ -1260,57 +1631,62 @@ function setCd(kind, state, statusText, dateText, sr){
 
 var JAN_START = warsawMidnight(2027, 1, 1);
 var JAN_END = warsawMidnight(2027, 2, 1);
-var dateFmt = new Intl.DateTimeFormat("pl-PL", {timeZone: TZ, day: "numeric", month: "long", year: "numeric"});
+function makeDateFmt(){
+  return new Intl.DateTimeFormat(LANG === "en" ? "en-US" : "pl-PL",
+    {timeZone: TZ, day: "numeric", month: "long", year: "numeric"});
+}
+var dateFmt = makeDateFmt();
 
 function tick(){
   var now = new Date();
   var nowMs = now.getTime();
 
   if (nowMs < JAN_START){
-    var t = renderCountdown("jan", JAN_START, nowMs);
-    setCd("jan", "count", "", "Start: " + dateFmt.format(new Date(JAN_START)) + " · czas polski",
-      srText("Do startu Królestwa Lodu pozostało", t));
+    var janT = renderCountdown("jan", JAN_START, nowMs);
+    setCd("jan", "count", "", t("Start: ", "Starts: ") + dateFmt.format(new Date(JAN_START)) + t(" · czas polski", " · Polish time"),
+      srText(t("Do startu Królestwa Lodu pozostało", "Time until Kingdom of Ice starts"), janT));
   } else if (nowMs < JAN_END){
-    setCd("jan", "live", "Wydarzenie trwa — zagraj teraz!",
-      "Królestwo Lodu jest już w grze, do końca stycznia.",
-      "Wydarzenie Królestwo Lodu trwa.");
+    setCd("jan", "live", t("Wydarzenie trwa — zagraj teraz!", "The event is live — play now!"),
+      t("Królestwo Lodu jest już w grze, do końca stycznia.", "Kingdom of Ice is already in the game, until the end of January."),
+      t("Wydarzenie Królestwo Lodu trwa.", "Kingdom of Ice is live."));
   } else {
-    setCd("jan", "done", "To wydarzenie już się zakończyło",
-      "Zobacz kalendarz wydarzeń i przygotuj się na kolejne.",
-      "Wydarzenie Królestwo Lodu już się zakończyło.");
+    setCd("jan", "done", t("To wydarzenie już się zakończyło", "This event has already ended"),
+      t("Zobacz kalendarz wydarzeń i przygotuj się na kolejne.", "See the event calendar and get ready for the next one."),
+      t("Wydarzenie Królestwo Lodu już się zakończyło.", "Kingdom of Ice has already ended."));
   }
 
   var p = tzParts(now);
   var dow = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
   if (dow === 0){
-    setCd("sun", "live", "Wyzwanie trwa — dziś jest niedziela!",
-      "Niedzielne Wyzwanie czeka w grze przez całą niedzielę.",
-      "Niedzielne Wyzwanie trwa.");
+    setCd("sun", "live", t("Wyzwanie trwa — dziś jest niedziela!", "The challenge is live — today is Sunday!"),
+      t("Niedzielne Wyzwanie czeka w grze przez całą niedzielę.", "The Sunday Challenge is waiting in the game all Sunday long."),
+      t("Niedzielne Wyzwanie trwa.", "The Sunday Challenge is live."));
   } else {
     var add = 7 - dow;
     var targetDate = new Date(Date.UTC(p.year, p.month - 1, p.day + add));
     var target = warsawMidnight(targetDate.getUTCFullYear(), targetDate.getUTCMonth() + 1, targetDate.getUTCDate());
     var t2 = renderCountdown("sun", target, nowMs);
-    setCd("sun", "count", "", "Najbliższa niedziela: " + dateFmt.format(new Date(target)),
-      srText("Do Niedzielnego Wyzwania pozostało", t2));
+    setCd("sun", "count", "", t("Najbliższa niedziela: ", "Next Sunday: ") + dateFmt.format(new Date(target)),
+      srText(t("Do Niedzielnego Wyzwania pozostało", "Time until the Sunday Challenge"), t2));
   }
 }
 tick();
 setInterval(tick, 1000);
 
 /* ---------- calendar highlight ---------- */
-(function(){
+function renderCalendarBadge(){
   var now = new Date();
   var p = tzParts(now);
   var month, badge;
-  if (now.getTime() < JAN_START){ month = 1; badge = "Najbliższe"; }
-  else { month = p.month; badge = "W tym miesiącu"; }
+  if (now.getTime() < JAN_START){ month = 1; badge = t("Najbliższe", "Up next"); }
+  else { month = p.month; badge = t("W tym miesiącu", "This month"); }
   document.querySelectorAll("#calendar .month").forEach(function(li){
     var active = +li.getAttribute("data-month") === month;
     li.classList.toggle("is-next", active);
     li.querySelector(".m-badge").textContent = active ? badge : "";
   });
-})();
+}
+renderCalendarBadge();
 
 /* ---------- subpage routing (hash) ---------- */
 var ROUTES = {
@@ -1323,13 +1699,24 @@ var ROUTES = {
   "nowosci": "roadmapa", "wsparcie": "wsparcie"
 };
 var TITLES = {
-  home: "Lumivern: Magiczne Krainy — gra match-3 | Tryb7",
-  wydarzenia: "Wydarzenia — Lumivern: Magiczne Krainy",
-  krainy: "Krainy — Lumivern: Magiczne Krainy",
-  bohaterowie: "Bohaterowie i fabuła — Lumivern: Magiczne Krainy",
-  roadmapa: "Roadmapa — Lumivern: Magiczne Krainy",
-  wsparcie: "Wsparcie — Lumivern: Magiczne Krainy"
+  pl: {
+    home: "Lumivern: Magiczne Krainy — gra match-3 | Tryb7",
+    wydarzenia: "Wydarzenia — Lumivern: Magiczne Krainy",
+    krainy: "Krainy — Lumivern: Magiczne Krainy",
+    bohaterowie: "Bohaterowie i fabuła — Lumivern: Magiczne Krainy",
+    roadmapa: "Roadmapa — Lumivern: Magiczne Krainy",
+    wsparcie: "Wsparcie — Lumivern: Magiczne Krainy"
+  },
+  en: {
+    home: "Lumivern: Magic Realms — match-3 game | Tryb7",
+    wydarzenia: "Events — Lumivern: Magic Realms",
+    krainy: "Realms — Lumivern: Magic Realms",
+    bohaterowie: "Heroes and story — Lumivern: Magic Realms",
+    roadmapa: "Roadmap — Lumivern: Magic Realms",
+    wsparcie: "Support — Lumivern: Magic Realms"
+  }
 };
+var currentPage = "home";
 var menuBtn = document.getElementById("menu-btn");
 var navLinks = document.getElementById("nav-links");
 function closeMenu(){
@@ -1358,13 +1745,41 @@ function applyRoute(){
     if (a.getAttribute("data-route") === page) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
-  document.title = TITLES[page];
+  currentPage = page;
+  document.title = TITLES[LANG][page];
   closeMenu();
   if (!firstRoute) window.scrollTo({top: 0, left: 0, behavior: "instant"});
   firstRoute = false;
 }
 window.addEventListener("hashchange", applyRoute);
 applyRoute();
+
+/* ---------- language switching ---------- */
+function applyLanguage(lang, save){
+  LANG = lang === "en" ? "en" : "pl";
+  window.__lumivernLang = LANG;
+  document.documentElement.lang = LANG;
+  if (save){ try { localStorage.setItem("lumivern-lang", LANG); } catch (e) {} }
+  document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
+    btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === LANG ? "true" : "false");
+  });
+  document.getElementById("lang-switch").setAttribute("aria-label", t("Język strony", "Site language"));
+  document.getElementById("meta-desc").setAttribute("content", t(
+    "Lumivern: Magiczne Krainy — baśniowa gra match-3 studia Tryb7. Setki poziomów, dziesięć krain i kolejne w drodze, odbudowa za gwiazdki i wydarzenia co miesiąc. Pobierz w Google Play.",
+    "Lumivern: Magic Realms — a fairytale match-3 game by Tryb7. Hundreds of levels, ten realms and more on the way, rebuilding with stars, and a new event every month. Get it on Google Play."));
+  applyStatic();
+  renderGrid("grid-s1", landsFor("s1"));
+  renderGrid("grid-s2", landsFor("s2"));
+  selectSeason(currentSeason);
+  dateFmt = makeDateFmt();
+  tick();
+  renderCalendarBadge();
+  document.title = TITLES[LANG][currentPage];
+}
+document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
+  btn.addEventListener("click", function(){ applyLanguage(btn.getAttribute("data-lang-btn"), true); });
+});
+applyLanguage(LANG, false);
 </script>
 </body>
 </html>
