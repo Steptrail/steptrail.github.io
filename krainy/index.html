@@ -176,6 +176,8 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(21,10,46,.88);
 .hero-note{margin-top:18px;color:#e6dbf7;font-weight:800;font-size:.95rem;
   text-shadow:0 2px 12px rgba(10,4,30,.9)}
 .hero-note b{color:var(--gold)}
+.pl-badge{display:block;margin-top:20px;width:fit-content;max-width:100%}
+.pl-badge img{display:block;width:min(250px,80vw);height:auto}
 /* Stacked hero on phones, tablets and any portrait viewport (incl. a phone
    browser in desktop mode, ~980px wide but very tall): the square key art
    keeps Lumi's whole face, and the copy sits below it on the dark gradient
@@ -192,6 +194,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(21,10,46,.88);
   .hero .subtitle{font-size:1.05rem}
   .hero p.lead{margin:16px auto 24px;font-size:1.05rem;max-width:34em}
   .hero-note{margin-top:14px}
+  .pl-badge{margin:16px auto 0}
 }
 @media(min-width:641px) and (max-width:1024px),(min-width:641px) and (max-aspect-ratio:4/5){
   .hero-media{aspect-ratio:16/10.5}
@@ -597,6 +600,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
         <span><small>Pobierz z</small><strong>Google Play</strong></span>
       </a>
       <p class="hero-note"><b>PEGI 3</b> · Android · 12 języków, w tym polski</p>
+      <a class="pl-badge" href="https://polskalaunch.pl/p/lumivern-2" target="_blank" rel="noopener"><img src="https://polskalaunch.pl/badge/lumivern-2" alt="Lumivern na polskalaunch.pl" width="250" height="54"></a>
     </div>
   </div>
 </header>
@@ -1528,7 +1532,8 @@ var EN = {
   "© 2026 Tryb7. Wszelkie prawa zastrzeżone.": "© 2026 Tryb7. All rights reserved.",
   "Google Play i logo Google Play są znakami towarowymi Google LLC.": "Google Play and the Google Play logo are trademarks of Google LLC.",
   "Zamknij": "Close",
-  "Lumi przy otwartej, świetlistej bramie": "Lumi by an open, glowing gate"
+  "Lumi przy otwartej, świetlistej bramie": "Lumi by an open, glowing gate",
+  "Lumivern na polskalaunch.pl": "Lumivern on polskalaunch.pl"
 };
 var staticText = null, staticAttrs = null;
 function collectStatic(){
