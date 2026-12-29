@@ -369,6 +369,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 40px;background:var(--bg)
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 26px}
 .foot-links a{color:var(--muted);text-decoration:none;font-weight:800;padding:8px 0}
 .foot-links a:hover{color:var(--mint)}
+.visits{display:inline-flex;align-items:center;gap:7px;color:var(--faint)}.visits .v-num{color:var(--mint);font-weight:900;font-variant-numeric:tabular-nums}.visits .v-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
 .copy{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);
   font-size:.87rem;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
 
@@ -1274,6 +1275,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
     <div class="copy">
       <span>© 2026 Tryb7. Wszelkie prawa zastrzeżone.</span>
       <span>Google Play i logo Google Play są znakami towarowymi Google LLC.</span>
+      <span class="visits" id="visit-counter" hidden><span class="v-dot" aria-hidden="true"></span><span>Odwiedzin:</span> <span class="v-num" id="visit-count">…</span></span>
     </div>
   </div>
 </footer>
@@ -1533,7 +1535,8 @@ var EN = {
   "Google Play i logo Google Play są znakami towarowymi Google LLC.": "Google Play and the Google Play logo are trademarks of Google LLC.",
   "Zamknij": "Close",
   "Lumi przy otwartej, świetlistej bramie": "Lumi by an open, glowing gate",
-  "Lumivern na polskalaunch.pl": "Lumivern on polskalaunch.pl"
+  "Lumivern na polskalaunch.pl": "Lumivern on polskalaunch.pl",
+  "Odwiedzin:": "Visits:"
 };
 var staticText = null, staticAttrs = null;
 function collectStatic(){
@@ -1990,6 +1993,22 @@ document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
   btn.addEventListener("click", function(){ applyLanguage(btn.getAttribute("data-lang-btn"), true); });
 });
 applyLanguage(LANG, false);
+/* ---------- visit counter (Abacus, no cookies, once per session) ---------- */
+(function(){
+  var el=document.getElementById("visit-counter"), num=document.getElementById("visit-count");
+  if(!el||!num||!window.fetch) return;
+  var counted=false;
+  try{ counted=sessionStorage.getItem("lumivern-visit-counted")==="1"; }catch(e){}
+  var action=counted?"get":"hit";
+  fetch("https://abacus.jasoncameron.dev/"+action+"/lumivern.pl/visits",{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      if(typeof d.value!=="number") return;
+      try{ sessionStorage.setItem("lumivern-visit-counted","1"); }catch(e){}
+      num.textContent=d.value.toLocaleString(LANG==="en"?"en-US":"pl-PL");
+      el.hidden=false;
+    }).catch(function(){});
+})();
 </script>
 </body>
 </html>
