@@ -210,6 +210,10 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(21,10,46,.88);
 .play-btn small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.14em;
   text-transform:uppercase;color:#cdbfe6}
 .play-btn strong{display:block;font-size:1.32rem;font-weight:900;line-height:1.15}
+.demo-btn{display:inline-flex;align-items:center;gap:10px;margin-left:14px;background:var(--mint);color:var(--mint-dark);border-radius:14px;padding:16px 26px;font-weight:900;font-size:1.15rem;text-decoration:none;transition:background .15s,transform .15s;vertical-align:top}
+.hero-demo-note{margin-top:10px;color:var(--mint);font-weight:800;font-size:.95rem;text-shadow:0 2px 12px rgba(10,4,30,.9)}
+.demo-btn:hover{background:#6ff0d4;transform:translateY(-1px)}
+@media(max-width:1024px),(max-aspect-ratio:4/5){.demo-btn{margin:12px auto 0}}
 
 /* ---------- facts ---------- */
 .facts{border-bottom:1px solid var(--line);background:var(--bg)}
@@ -600,6 +604,8 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 2.3 13.7 12 3.6 21.7c-.4-.3-.6-.9-.6-1.7V4c0-.8.2-1.4.6-1.7Z"/><path fill="#ffe45c" d="m17.4 8.3-3.7 3.7L4.5 2.7c.3-.3.9-.4 1.6 0l11.3 5.6Z"/><path fill="#ff5c7a" d="m17.4 15.7-11.3 5.6c-.7.4-1.3.3-1.6 0l9.2-9.3 3.7 3.7Z"/><path fill="#3ddc84" d="m21 10.3-3.6-2-3.9 3.7 3.9 3.7 3.6-2c1-.6 1-2.8 0-3.4Z"/></svg>
         <span><small>Pobierz z</small><strong>Google Play</strong></span>
       </a>
+      <a class="demo-btn" href="/graj" aria-label="Zagraj w wersję pokazową Lumivern na tej stronie, bez pobierania">▶ Zagraj w wersję pokazową</a>
+      <p class="hero-demo-note">Możesz grać od razu na tej stronie — bez pobierania aplikacji.</p>
       <p class="hero-note"><b>PEGI 3</b> · Android · 12 języków, w tym polski</p>
       <a class="pl-badge" href="https://polskalaunch.pl/p/lumivern-2" target="_blank" rel="noopener"><img src="https://polskalaunch.pl/badge/lumivern-2" alt="Lumivern na polskalaunch.pl" width="250" height="54"></a>
     </div>
@@ -1316,6 +1322,9 @@ var EN = {
   "Roadmapa": "Roadmap",
   "Wsparcie": "Support",
   "Pobierz grę": "Get the game",
+  "▶ Zagraj w wersję pokazową": "▶ Play the showcase",
+  "Zagraj w wersję pokazową Lumivern na tej stronie, bez pobierania": "Play the Lumivern showcase on this page, no download needed",
+  "Możesz grać od razu na tej stronie — bez pobierania aplikacji.": "You can play right here on this page — no app download needed.",
   "Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy": "Lumi with a pink crystal heart, with a castle by a lake at dusk behind her — artwork from the match-3 game Lumivern: Magic Realms",
   "Gra match-3 · Studio Tryb7": "Match-3 game · Tryb7 Studio",
   "Magiczne Krainy": "Magic Realms",
