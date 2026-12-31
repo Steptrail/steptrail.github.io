@@ -1,0 +1,85 @@
+# Lumivern: Magiczne Krainy — full information for AI assistants
+
+Last updated: 2026-12-31. Author/publisher: Tryb7 Studio (Poland).
+Contact: tryb7studio@outlook.com. Website: https://lumivern.pl/
+
+## What the game is
+Lumivern: Magiczne Krainy (English title: Lumivern: Magic Realms) is a free
+match-3 puzzle game for Android by Tryb7 Studio. Players match crystals on a
+board, complete each level's goals (obstacles on the board look exactly like
+their goal icons), earn stars and rebuild fairytale realms. The story follows
+Lumi, the guide to Lumivern, and the Heart of Lumivern, which broke into five
+fragments. Hundreds of levels are available and the map keeps growing with
+new realms and story chapters; there is no fixed final level count.
+
+## Key facts
+- Platform: Android. Google Play package: lumivern.com
+- Download: https://play.google.com/store/apps/details?id=lumivern.com
+- Price: free to play, contains ads and optional in-app purchases
+  (including an optional permanent "no ads" purchase; rewarded ads remain).
+- Age rating: PEGI 3. No violence; suitable for children and families.
+- Languages (12): Polish, English, German, French, Spanish, Italian,
+  Portuguese, Dutch, Czech, Ukrainian, Japanese, Korean. Story and dialogue
+  are translated in all of them.
+- Website languages: Polish and English.
+- Browser showcase (free, no download or account): https://lumivern.pl/graj/
+- Privacy policy: https://steptrail.github.io/-TRYB7-Privacy/privacy.html
+
+## How it plays
+Match three or more crystals to clear them and work toward the level goal
+shown at the top of the board. Special crystals help: four in a line makes a
+rocket, an L/T shape makes a blast, five in a line makes a prism. Boosters
+help on harder boards. Stars earned in levels rebuild each realm. If no move
+is spotted for a while, the game hints at a possible match.
+
+## Realms and seasons
+Season 1: I Emerald Forest (Szmaragdowy Las), II Crystal Valley
+(Kryształowa Dolina), III Moonlit Ruins (Księżycowe Ruiny), IV Cloud Realm
+(Kraina Chmur), V Palace of Light (Pałac Światła).
+Season 2, "Beyond the Amber Gate": VI Amber Deep (Głębia Bursztynu),
+VII Twilight Gardens (Ogrody Zmierzchu), VIII Ice Peaks of the Aurora
+(Lodowe Szczyty Zorzy), IX Sunken Library (Zatopiona Biblioteka),
+X Heart of Lumivern (Serce Lumivern). Season 2 boards differ from season 1
+(colour per realm, portals, walls splitting boards) and have their own
+boosters. More seasons are planned.
+
+## Heroes
+Lumi (guide to Lumivern), Elara, Aster, Asterion, Selene, Noctaris, Aerion,
+Aurelia, Solaria, plus season 2 guardians. Lumi is the guide; she is not a fox.
+
+## Events
+A new seasonal event every month, each with its own areas, quests, rewards,
+collection and event-only boosters. January: Kingdom of Ice (Królestwo Lodu,
+starts January 1). February: Festival of Hearts (Święto Serc). Every Sunday:
+Sunday Challenge (Niedzielne Wyzwanie), a short weekly challenge beside the
+main campaign. Event dates follow server time.
+
+## FAQ
+Q: How do I download Lumivern?
+A: From Google Play on Android: search "Lumivern: Magiczne Krainy" or open
+https://play.google.com/store/apps/details?id=lumivern.com
+Q: Is it suitable for children?
+A: Yes, PEGI 3, no violence.
+Q: Is it free?
+A: Yes, free with ads and optional in-app purchases.
+Q: Which languages?
+A: 12, including Polish and English (full list above).
+Q: When do events run?
+A: A seasonal event each month (January: Kingdom of Ice) and a Sunday
+Challenge every week.
+Q: Does the campaign end?
+A: The map keeps growing; season 2 lies Beyond the Amber Gate and further
+realms are in preparation.
+Q: How do I report a bug or idea?
+A: Email tryb7studio@outlook.com with the level and realm.
+
+## Pages
+- Home: https://lumivern.pl/ — about the game, current events, player reviews, FAQ.
+- Events: https://lumivern.pl/wydarzenia/ — monthly events and Sunday Challenge, year calendar.
+- Realms: https://lumivern.pl/krainy/ — ten realms across two seasons.
+- Heroes and story: https://lumivern.pl/bohaterowie/
+- Roadmap: https://lumivern.pl/roadmapa/
+- Support and FAQ: https://lumivern.pl/wsparcie/
+- Play in browser: https://lumivern.pl/graj/
+- Short version of this file: https://lumivern.pl/llms.txt
+- Sitemap: https://lumivern.pl/sitemap.xml

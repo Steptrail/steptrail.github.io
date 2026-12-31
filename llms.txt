@@ -27,3 +27,5 @@ Key facts:
 - [Google Play listing](https://play.google.com/store/apps/details?id=lumivern.com)
 - [Privacy policy](https://steptrail.github.io/-TRYB7-Privacy/privacy.html)
 - [Sitemap](https://lumivern.pl/sitemap.xml)
+
+Full AI-readable info: https://lumivern.pl/llms-full.txt
