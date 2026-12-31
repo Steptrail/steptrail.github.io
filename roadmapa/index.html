@@ -8,8 +8,8 @@
    right subpage is shown without a flash and relative asset paths resolve
    against the trimmed URL. Old hash addresses (#/wydarzenia) are rewritten. */
 (function(){
-  var PATHS = {home:"/", wydarzenia:"/wydarzenia", krainy:"/krainy",
-    bohaterowie:"/bohaterowie", roadmapa:"/roadmapa", wsparcie:"/wsparcie"};
+  var PATHS = {home:"/", wydarzenia:"/wydarzenia/", krainy:"/krainy/",
+    bohaterowie:"/bohaterowie/", roadmapa:"/roadmapa/", wsparcie:"/wsparcie/"};
   var LEGACY = {"":"home", "/":"home", "/wydarzenia":"wydarzenia", "/krainy":"krainy",
     "/bohaterowie":"bohaterowie", "/roadmapa":"roadmapa", "/wsparcie":"wsparcie",
     "start":"home", "gra":"home", "teraz":"wydarzenia", "wydarzenia":"wydarzenia",
@@ -35,19 +35,19 @@
     var seg = trimmed.split("/").pop();
     page = PATHS.hasOwnProperty(seg) && seg !== "home" ? seg : "home";
     if (page !== "home" && trimmed !== location.pathname) {
-      try { history.replaceState({page: page}, "", "/" + page); } catch (e) {}
+      try { history.replaceState({page: page}, "", "/" + page + "/"); } catch (e) {}
     }
   }
   document.documentElement.setAttribute("data-route", page);
 })();
 </script>
 <meta name="color-scheme" content="dark">
-<title>Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7</title>
-<meta id="meta-desc" name="description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
+<title>Roadmapa — Lumivern: Magiczne Krainy, gra match-3</title>
+<meta id="meta-desc" name="description" content="Roadmapa Lumivern: Magiczne Krainy — sezony, krainy i wydarzenia gry match-3: co już jest w grze i co przygotowuje studio Tryb7.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Tryb7">
 <meta name="theme-color" content="#150a2e">
-<link id="canonical" rel="canonical" href="https://lumivern.pl/">
+<link id="canonical" rel="canonical" href="https://lumivern.pl/roadmapa/">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preload" as="image" href="/assets/img-02.webp" media="(min-width: 1025px) and (min-aspect-ratio: 4/5)" fetchpriority="high">
@@ -56,17 +56,17 @@
 <meta property="og:site_name" content="Lumivern: Magiczne Krainy">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_US">
-<meta id="og-title" property="og:title" content="Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7">
-<meta id="og-desc" property="og:description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
-<meta id="og-url" property="og:url" content="https://lumivern.pl/">
+<meta id="og-title" property="og:title" content="Roadmapa — Lumivern: Magiczne Krainy, gra match-3">
+<meta id="og-desc" property="og:description" content="Roadmapa Lumivern: Magiczne Krainy — sezony, krainy i wydarzenia gry match-3: co już jest w grze i co przygotowuje studio Tryb7.">
+<meta id="og-url" property="og:url" content="https://lumivern.pl/roadmapa/">
 <meta property="og:image" content="https://lumivern.pl/assets/og-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta id="og-image-alt" property="og:image:alt" content="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
 <meta name="twitter:card" content="summary_large_image">
-<meta id="twitter-title" name="twitter:title" content="Lumivern: Magiczne Krainy — darmowa gra match-3 na Androida | Tryb7">
-<meta id="twitter-desc" name="twitter:description" content="Lumivern: Magiczne Krainy — darmowa gra logiczna match-3 na Androida. Łącz kryształy, odbudowuj krainy za gwiazdki i graj w wydarzenia co miesiąc. Pobierz z Google Play!">
+<meta id="twitter-title" name="twitter:title" content="Roadmapa — Lumivern: Magiczne Krainy, gra match-3">
+<meta id="twitter-desc" name="twitter:description" content="Roadmapa Lumivern: Magiczne Krainy — sezony, krainy i wydarzenia gry match-3: co już jest w grze i co przygotowuje studio Tryb7.">
 <meta name="twitter:image" content="https://lumivern.pl/assets/og-cover.jpg">
 <meta id="twitter-image-alt" name="twitter:image:alt" content="Lumi z różowym kryształowym sercem na tle zamku nad jeziorem o zmierzchu — grafika z gry match-3 Lumivern: Magiczne Krainy">
 <script type="application/ld+json">
@@ -594,6 +594,59 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
   .lang-switch button{padding:6px 11px}
 }
 </style>
+<!-- seo-page-head:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://lumivern.pl/roadmapa/#webpage",
+      "url": "https://lumivern.pl/roadmapa/",
+      "name": "Roadmapa — Lumivern: Magiczne Krainy, gra match-3",
+      "description": "Roadmapa Lumivern: Magiczne Krainy — sezony, krainy i wydarzenia gry match-3: co już jest w grze i co przygotowuje studio Tryb7.",
+      "inLanguage": [
+        "pl",
+        "en"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Lumivern: Magiczne Krainy",
+        "url": "https://lumivern.pl/"
+      },
+      "about": {
+        "@type": "VideoGame",
+        "name": "Lumivern: Magiczne Krainy",
+        "url": "https://lumivern.pl/",
+        "gamePlatform": "Android"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tryb7",
+        "url": "https://lumivern.pl/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Lumivern: Magiczne Krainy",
+          "item": "https://lumivern.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Roadmapa",
+          "item": "https://lumivern.pl/roadmapa/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo-page-head:end -->
 </head>
 <body>
 
@@ -605,11 +658,11 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
     </button>
     <div class="nav-links" id="nav-links">
       <a href="/" data-route="home">Strona główna</a>
-      <a href="/wydarzenia" data-route="wydarzenia">Wydarzenia</a>
-      <a href="/krainy" data-route="krainy">Krainy</a>
-      <a href="/bohaterowie" data-route="bohaterowie">Bohaterowie</a>
-      <a href="/roadmapa" data-route="roadmapa">Roadmapa</a>
-      <a href="/wsparcie" data-route="wsparcie">Wsparcie</a>
+      <a href="/wydarzenia/" data-route="wydarzenia">Wydarzenia</a>
+      <a href="/krainy/" data-route="krainy">Krainy</a>
+      <a href="/bohaterowie/" data-route="bohaterowie">Bohaterowie</a>
+      <a href="/roadmapa/" data-route="roadmapa">Roadmapa</a>
+      <a href="/wsparcie/" data-route="wsparcie">Wsparcie</a>
       <a class="nav-cta" href="https://play.google.com/store/apps/details?id=lumivern.com" target="_blank" rel="noopener">Pobierz grę</a>
     </div>
     <div class="lang-switch" id="lang-switch" role="group" aria-label="Język strony">
@@ -644,7 +697,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 2.3 13.7 12 3.6 21.7c-.4-.3-.6-.9-.6-1.7V4c0-.8.2-1.4.6-1.7Z"/><path fill="#ffe45c" d="m17.4 8.3-3.7 3.7L4.5 2.7c.3-.3.9-.4 1.6 0l11.3 5.6Z"/><path fill="#ff5c7a" d="m17.4 15.7-11.3 5.6c-.7.4-1.3.3-1.6 0l9.2-9.3 3.7 3.7Z"/><path fill="#3ddc84" d="m21 10.3-3.6-2-3.9 3.7 3.9 3.7 3.6-2c1-.6 1-2.8 0-3.4Z"/></svg>
         <span><small>Pobierz z</small><strong>Google Play</strong></span>
       </a>
-      <a class="demo-btn" href="/graj" aria-label="Zagraj w wersję pokazową Lumivern na tej stronie, bez pobierania">▶ Zagraj w wersję pokazową</a>
+      <a class="demo-btn" href="/graj/" aria-label="Zagraj w wersję pokazową Lumivern na tej stronie, bez pobierania">▶ Zagraj w wersję pokazową</a>
       <p class="hero-demo-note">Możesz grać od razu na tej stronie — bez pobierania aplikacji.</p>
       <p class="hero-note"><b>PEGI 3</b> · Android · 12 języków, w tym polski</p>
       <a class="pl-badge" href="https://polskalaunch.pl/p/lumivern-2" target="_blank" rel="noopener"><img src="https://polskalaunch.pl/badge/lumivern-2" alt="Lumivern na polskalaunch.pl" width="250" height="54"></a>
@@ -754,7 +807,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
         <h3>Poznawaj bohaterów</h3>
         <p>Lumi nie podróżuje sama. W każdej krainie czeka nowy bohater
           i kolejny rozdział historii, a ich losy zbiera Księga bohaterów.
-          <a href="/bohaterowie" style="color:var(--mint);font-weight:800">Poznaj ich na podstronie Bohaterowie</a>.</p>
+          <a href="/bohaterowie/" style="color:var(--mint);font-weight:800">Poznaj ich na podstronie Bohaterowie</a>.</p>
       </div>
     </div>
   </div>
@@ -1198,7 +1251,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
             <p>Obok kampanii Lumivern żyje rytmem pór roku: co miesiąc nowe wydarzenie
               z własnymi obszarami, zadaniami, nagrodami i tematycznymi boosterami —
               od Królestwa Lodu po Magiczne Święta. Zobacz
-              <a href="/wydarzenia">kalendarz wydarzeń</a>.</p>
+              <a href="/wydarzenia/">kalendarz wydarzeń</a>.</p>
           </div>
           <img src="/assets/img-05.webp" alt="Pałac Święta Serc nad jeziorem" loading="lazy">
         </div>
@@ -1243,7 +1296,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
           <h3>Królestwo Lodu i Święto Serc</h3>
           <p>Styczniowe Królestwo Lodu i lutowe Święto Serc mają własne obszary, zadania,
             nagrody, kolekcje i boostery działające tylko w danym wydarzeniu.
-            Do startu Królestwa Lodu odlicza licznik na <a href="/" style="color:var(--mint);font-weight:800">stronie głównej</a> i w zakładce <a href="/wydarzenia" style="color:var(--mint);font-weight:800">Wydarzenia</a>.</p>
+            Do startu Królestwa Lodu odlicza licznik na <a href="/" style="color:var(--mint);font-weight:800">stronie głównej</a> i w zakładce <a href="/wydarzenia/" style="color:var(--mint);font-weight:800">Wydarzenia</a>.</p>
         </div>
       </article>
       <article class="news-item">
@@ -1303,7 +1356,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
           <p class="faq-a">Wydarzenie sezonowe zmienia się co miesiąc — rok zaczyna Królestwo Lodu,
             a po nim przychodzi Święto Serc. Dodatkowo w każdą niedzielę czeka Niedzielne
             Wyzwanie. Dokładne odliczanie i kalendarz na cały rok znajdziesz
-            w zakładce <a href="/wydarzenia">Wydarzenia</a>.</p>
+            w zakładce <a href="/wydarzenia/">Wydarzenia</a>.</p>
         </details>
         <details>
           <summary>Utknąłem na poziomie. Co mogę zrobić?</summary>
@@ -1317,7 +1370,7 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
           <p class="faq-a">Mapa Lumivern wciąż rośnie: po pierwszym sezonie droga prowadzi
             Za Bursztynową Bramę, a kolejne krainy i rozdziały historii są już
             w przygotowaniu. Plan rozwoju znajdziesz w zakładce
-            <a href="/roadmapa">Roadmapa</a>.</p>
+            <a href="/roadmapa/">Roadmapa</a>.</p>
         </details>
         <details>
           <summary>Jak zgłosić błąd albo pomysł?</summary>
@@ -1352,11 +1405,11 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
       </div>
       <div class="foot-links">
         <a href="/">Strona główna</a>
-        <a href="/wydarzenia">Wydarzenia</a>
-        <a href="/krainy">Krainy</a>
-        <a href="/bohaterowie">Bohaterowie</a>
-        <a href="/roadmapa">Roadmapa</a>
-        <a href="/wsparcie">Wsparcie</a>
+        <a href="/wydarzenia/">Wydarzenia</a>
+        <a href="/krainy/">Krainy</a>
+        <a href="/bohaterowie/">Bohaterowie</a>
+        <a href="/roadmapa/">Roadmapa</a>
+        <a href="/wsparcie/">Wsparcie</a>
         <a href="https://play.google.com/store/apps/details?id=lumivern.com" target="_blank" rel="noopener">Google Play</a>
         <a href="https://steptrail.github.io/-TRYB7-Privacy/privacy.html" target="_blank" rel="noopener">Polityka prywatności</a>
         <a href="mailto:tryb7studio@outlook.com">tryb7studio@outlook.com</a>
@@ -1947,12 +2000,16 @@ renderCalendarBadge();
 
 /* ---------- subpage routing (real paths, History API) ---------- */
 var PAGE_PATHS = {
-  home: "/", wydarzenia: "/wydarzenia", krainy: "/krainy",
-  bohaterowie: "/bohaterowie", roadmapa: "/roadmapa", wsparcie: "/wsparcie"
+  home: "/", wydarzenia: "/wydarzenia/", krainy: "/krainy/",
+  bohaterowie: "/bohaterowie/", roadmapa: "/roadmapa/", wsparcie: "/wsparcie/"
 };
 var PATH_PAGES = {
   "/": "home", "/wydarzenia": "wydarzenia", "/krainy": "krainy",
-  "/bohaterowie": "bohaterowie", "/roadmapa": "roadmapa", "/wsparcie": "wsparcie"
+  "/bohaterowie": "bohaterowie", "/roadmapa": "roadmapa", "/wsparcie": "wsparcie",
+  "/wydarzenia/": "wydarzenia", "/krainy/": "krainy", "/bohaterowie/": "bohaterowie",
+  "/roadmapa/": "roadmapa", "/wsparcie/": "wsparcie",
+  "/wydarzenia/": "wydarzenia", "/krainy/": "krainy", "/bohaterowie/": "bohaterowie",
+  "/roadmapa/": "roadmapa", "/wsparcie/": "wsparcie"
 };
 /* old hash addresses (#/wydarzenia) and one-page anchors, redirected to paths */
 var LEGACY_HASH = {

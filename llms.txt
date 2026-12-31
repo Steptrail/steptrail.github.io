@@ -1,0 +1,29 @@
+# Lumivern: Magiczne Krainy
+
+> Lumivern: Magiczne Krainy (English: Lumivern: Magic Realms) is a free match-3 puzzle game for Android by the Polish studio Tryb7. Players match crystals, complete level goals, earn stars and rebuild fairytale realms, following the story of Lumi, the guide to Lumivern, and the Heart of Lumivern. A new seasonal event runs every month, plus a Sunday Challenge every week. The game is rated PEGI 3, is available in 12 languages including Polish and English, and contains ads and optional in-app purchases. Hundreds of levels are available, with more realms and story chapters on the way.
+
+Key facts:
+- Platform: Android, Google Play package `lumivern.com`
+- Download: https://play.google.com/store/apps/details?id=lumivern.com
+- Price: free to play, with ads and optional in-app purchases
+- Age rating: PEGI 3
+- Languages: 12 (Polish, English, German, French, Spanish, Italian, Portuguese, Dutch, Czech, Ukrainian, Japanese, Korean)
+- Developer: Tryb7 (contact: tryb7studio@outlook.com)
+- Website languages: Polish and English (switcher on every page)
+- Playable showcase in the browser, no download: https://lumivern.pl/graj/
+
+## Pages
+
+- [Strona główna / Home](https://lumivern.pl/): what the game is, current event countdowns, player reviews.
+- [Wydarzenia / Events](https://lumivern.pl/wydarzenia/): monthly seasonal events (January: Kingdom of Ice, February: Festival of Hearts) and the weekly Sunday Challenge, with a year calendar.
+- [Krainy / Realms](https://lumivern.pl/krainy/): ten fairytale realms across two seasons, from the Emerald Forest to the Heart of Lumivern.
+- [Bohaterowie i fabuła / Heroes and story](https://lumivern.pl/bohaterowie/): Lumi and the heroes, and the story of the Heart of Lumivern broken into five fragments.
+- [Roadmapa / Roadmap](https://lumivern.pl/roadmapa/): seasons, realms and events already in the game and planned next.
+- [Wsparcie / Support](https://lumivern.pl/wsparcie/): FAQ for players and contact details.
+- [Zagraj w przeglądarce / Play in browser](https://lumivern.pl/graj/): free showcase version, no account or download needed.
+
+## Optional
+
+- [Google Play listing](https://play.google.com/store/apps/details?id=lumivern.com)
+- [Privacy policy](https://steptrail.github.io/-TRYB7-Privacy/privacy.html)
+- [Sitemap](https://lumivern.pl/sitemap.xml)
