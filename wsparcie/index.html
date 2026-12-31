@@ -365,6 +365,33 @@ section{padding:96px 0}
   .final-in{padding:200px 24px 56px}
 }
 
+
+/* ---------- player comments ---------- */
+.comments{background:var(--bg-2)}
+.comments-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+@media(max-width:860px){.comments-grid{grid-template-columns:1fr}}
+.comment-form{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.comment-form label{display:block;font-weight:800;margin:0 0 8px;color:var(--ink)}
+.comment-form input[type=text],.comment-form textarea{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;font:inherit;margin-bottom:18px}
+.comment-form textarea{min-height:110px;resize:vertical}
+.comment-form input:focus,.comment-form textarea:focus{outline:2px solid var(--mint);border-color:transparent}
+.stars{display:flex;gap:4px;margin-bottom:18px}
+.stars button{background:none;border:0;cursor:pointer;font-size:30px;line-height:1;padding:2px;color:var(--line)}
+.stars button.on{color:var(--gold)}
+.comment-submit{background:var(--mint);color:var(--mint-dark);border:0;border-radius:999px;padding:13px 30px;font:inherit;font-weight:900;cursor:pointer}
+.comment-submit:disabled{opacity:.55;cursor:default}
+.comment-status{margin:14px 0 0;color:var(--muted);min-height:1.2em}
+.comment-note{color:var(--faint);font-size:.88rem;margin:12px 0 0}
+.hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+.comment-list{display:grid;gap:16px}
+.comment-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.comment-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.comment-name{font-weight:900;color:var(--ink)}
+.comment-date{color:var(--faint);font-size:.88rem}
+.comment-stars{color:var(--gold);letter-spacing:2px;margin-top:4px}
+.comment-text{color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
+.comments-empty{color:var(--muted)}
+
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:48px 0 40px;background:var(--bg)}
 .foot{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:space-between}
@@ -721,6 +748,39 @@ html[data-route="wsparcie"] .page[data-page="wsparcie"]{display:block}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 2.3 13.7 12 3.6 21.7c-.4-.3-.6-.9-.6-1.7V4c0-.8.2-1.4.6-1.7Z"/><path fill="#ffe45c" d="m17.4 8.3-3.7 3.7L4.5 2.7c.3-.3.9-.4 1.6 0l11.3 5.6Z"/><path fill="#ff5c7a" d="m17.4 15.7-11.3 5.6c-.7.4-1.3.3-1.6 0l9.2-9.3 3.7 3.7Z"/><path fill="#3ddc84" d="m21 10.3-3.6-2-3.9 3.7 3.9 3.7 3.6-2c1-.6 1-2.8 0-3.4Z"/></svg>
       <span><small>Pobierz z</small><strong>Google Play</strong></span>
     </a>
+  </div>
+</section>
+
+
+<section class="comments" id="opinie">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Opinie graczy</h2>
+      <p>Grasz w Lumivern? Zostaw opinię albo komentarz — każdą czytamy.</p>
+    </div>
+    <div class="comments-grid">
+      <form class="comment-form" id="comment-form">
+        <label for="comment-name">Twoje imię lub nick</label>
+        <input type="text" id="comment-name" maxlength="40" autocomplete="nickname">
+        <label>Twoja ocena</label>
+        <div class="stars" id="comment-stars" role="radiogroup" aria-label="Twoja ocena">
+          <button type="button" data-star="1" aria-label="1 gwiazdka">★</button>
+          <button type="button" data-star="2" aria-label="2 gwiazdki">★</button>
+          <button type="button" data-star="3" aria-label="3 gwiazdki">★</button>
+          <button type="button" data-star="4" aria-label="4 gwiazdki">★</button>
+          <button type="button" data-star="5" aria-label="5 gwiazdek">★</button>
+        </div>
+        <label for="comment-text">Twoja opinia</label>
+        <textarea id="comment-text" maxlength="600" required></textarea>
+        <div class="hp" aria-hidden="true"><label>Strona internetowa<input type="text" id="comment-website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="comment-submit" type="submit" id="comment-submit">Wyślij opinię</button>
+        <p class="comment-status" id="comment-status" role="status"></p>
+        <p class="comment-note">Opinia pojawi się od razu pod formularzem. Bez linków, prosimy.</p>
+      </form>
+      <div class="comment-list" id="comment-list">
+        <p class="comments-empty" id="comments-empty">Ładuję opinie…</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1545,7 +1605,20 @@ var EN = {
   "Zamknij": "Close",
   "Lumi przy otwartej, świetlistej bramie": "Lumi by an open, glowing gate",
   "Lumivern na polskalaunch.pl": "Lumivern on polskalaunch.pl",
-  "Odwiedzin:": "Visits:"
+  "Odwiedzin:": "Visits:",
+  "Opinie graczy": "Player reviews",
+  "Grasz w Lumivern? Zostaw opinię albo komentarz — każdą czytamy.": "Playing Lumivern? Leave a review or a comment — we read every one.",
+  "Twoje imię lub nick": "Your name or nickname",
+  "Twoja ocena": "Your rating",
+  "Twoja opinia": "Your review",
+  "Wyślij opinię": "Send review",
+  "Opinia pojawi się od razu pod formularzem. Bez linków, prosimy.": "Your review will appear right below the form. No links, please.",
+  "Ładuję opinie…": "Loading reviews…",
+  "1 gwiazdka": "1 star",
+  "2 gwiazdki": "2 stars",
+  "3 gwiazdki": "3 stars",
+  "4 gwiazdki": "4 stars",
+  "5 gwiazdek": "5 stars"
 };
 var staticText = null, staticAttrs = null;
 function collectStatic(){
@@ -2002,6 +2075,90 @@ document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
   btn.addEventListener("click", function(){ applyLanguage(btn.getAttribute("data-lang-btn"), true); });
 });
 applyLanguage(LANG, false);
+
+/* ---------- player comments (siteComments function) ---------- */
+(function(){
+  var API = "https://europe-west1-lumivern-tryb7.cloudfunctions.net/siteComments";
+  var list = document.getElementById("comment-list");
+  var form = document.getElementById("comment-form");
+  if (!list || !form || !window.fetch) return;
+  var rating = 5;
+  var starBtns = form.querySelectorAll("#comment-stars button");
+  function paintStars(){ starBtns.forEach(function(b){ b.classList.toggle("on", Number(b.getAttribute("data-star")) <= rating); }); }
+  starBtns.forEach(function(b){ b.addEventListener("click", function(){ rating = Number(b.getAttribute("data-star")); paintStars(); }); });
+  paintStars();
+  function card(c){
+    var el = document.createElement("article"); el.className = "comment-card";
+    var head = document.createElement("div"); head.className = "comment-head";
+    var name = document.createElement("span"); name.className = "comment-name"; name.textContent = c.name || "";
+    var date = document.createElement("span"); date.className = "comment-date";
+    if (c.createdAtMs) date.textContent = new Date(c.createdAtMs).toLocaleDateString(LANG === "en" ? "en-US" : "pl-PL", {day:"numeric", month:"long", year:"numeric"});
+    head.appendChild(name); head.appendChild(date); el.appendChild(head);
+    if (c.rating >= 1 && c.rating <= 5){
+      var st = document.createElement("div"); st.className = "comment-stars";
+      st.textContent = "★★★★★".slice(0, c.rating) + "☆☆☆☆☆".slice(0, 5 - c.rating);
+      el.appendChild(st);
+    }
+    var text = document.createElement("p"); text.className = "comment-text"; text.textContent = c.text || "";
+    el.appendChild(text);
+    return el;
+  }
+  function render(comments){
+    list.innerHTML = "";
+    if (!comments.length){
+      var p = document.createElement("p"); p.className = "comments-empty";
+      p.textContent = t("Nie ma jeszcze opinii — Twoja może być pierwsza.", "No reviews yet — yours could be the first.");
+      list.appendChild(p); return;
+    }
+    comments.forEach(function(c){ list.appendChild(card(c)); });
+  }
+  var loaded = [];
+  function load(){
+    fetch(API, {cache:"no-store"}).then(function(r){ return r.json(); })
+      .then(function(d){ loaded = d.comments || []; render(loaded); })
+      .catch(function(){
+        list.innerHTML = "";
+        var p = document.createElement("p"); p.className = "comments-empty";
+        p.textContent = t("Nie udało się wczytać opinii. Odśwież stronę za chwilę.", "Could not load reviews. Refresh the page in a moment.");
+        list.appendChild(p);
+      });
+  }
+  load();
+  document.querySelectorAll("[data-lang-btn]").forEach(function(btn){
+    btn.addEventListener("click", function(){ setTimeout(function(){ if (loaded.length) render(loaded); }, 0); });
+  });
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var status = document.getElementById("comment-status");
+    var submit = document.getElementById("comment-submit");
+    var text = document.getElementById("comment-text").value.trim();
+    if (text.length < 2){ status.textContent = t("Napisz kilka słów opinii.", "Write a few words first."); return; }
+    submit.disabled = true;
+    status.textContent = t("Wysyłam…", "Sending…");
+    fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+      name: document.getElementById("comment-name").value.trim(),
+      text: text, rating: rating,
+      website: document.getElementById("comment-website").value
+    })}).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(res){
+        submit.disabled = false;
+        if (res.ok && res.d.comment){
+          loaded.unshift(res.d.comment); render(loaded);
+          document.getElementById("comment-text").value = "";
+          status.textContent = t("Dziękujemy! Twoja opinia jest już widoczna.", "Thank you! Your review is now visible.");
+        } else if (res.d && res.d.error === "links"){
+          status.textContent = t("Opinia nie może zawierać linków.", "Reviews cannot contain links.");
+        } else if (res.d && res.d.error === "rate-limit"){
+          status.textContent = t("Za dużo opinii naraz — spróbuj za godzinę.", "Too many reviews at once — try again in an hour.");
+        } else {
+          status.textContent = t("Nie udało się wysłać. Spróbuj jeszcze raz.", "Sending failed. Please try again.");
+        }
+      }).catch(function(){
+        submit.disabled = false;
+        status.textContent = t("Nie udało się wysłać. Spróbuj jeszcze raz.", "Sending failed. Please try again.");
+      });
+  });
+})();
 /* ---------- visit counter (Abacus, no cookies, once per session) ---------- */
 (function(){
   var el=document.getElementById("visit-counter"), num=document.getElementById("visit-count");
